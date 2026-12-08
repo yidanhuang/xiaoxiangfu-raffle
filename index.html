@@ -1008,7 +1008,7 @@
             calibrateBatchSelector();
         }
 
-        // --- 导出中奖名单为 Excel (CSV) 格式 ---
+        // --- 导出中奖名单为 Excel (XLS) 格式 ---
         function exportWinners() {
             const totalWinnersCount = winners.tier1.length + winners.tier2.length + winners.tier3.length;
             if (totalWinnersCount === 0) {
@@ -1016,25 +1016,39 @@
                 return;
             }
 
-            let csvContent = "\ufeff"; // 🌟 加入 UTF-8 BOM，防止 Excel 打开中文乱码
-            csvContent += "奖项,人员姓名,中奖登记格式\r\n";
+            // 🌟 核心：使用 Office XML-HTML 格式导出真正的 .xls (Excel) 文件，带网格线和精致的小米橙表头样式
+            let excelContent = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">`;
+            excelContent += `<head><meta charset="utf-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>中奖名单</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head>`;
+            excelContent += `<body style="font-family: sans-serif;">`;
+            excelContent += `<table border="1" style="border-collapse: collapse; border: 1px solid #e0e0e0; font-size: 14px;">`;
+            
+            // 表头样式：小米橙背景，白色粗体字
+            excelContent += `<tr style="background-color: #ff6700; color: #ffffff; font-weight: bold; text-align: center; height: 35px;">`;
+            excelContent += `<th style="padding: 10px; width: 120px;">奖项</th>`;
+            excelContent += `<th style="padding: 10px; width: 150px;">人员姓名</th>`;
+            excelContent += `<th style="padding: 10px; width: 220px;">中奖登记格式</th>`;
+            excelContent += `</tr>`;
 
-            // 按一、二、三等奖顺序导出
+            // 一等奖
             winners.tier1.forEach(name => {
-                csvContent += `一等奖,${name},人员(${name})\r\n`;
+                excelContent += `<tr style="height: 30px; text-align: center;"><td style="color: #f44336; font-weight: bold; padding: 5px;">🏆 一等奖</td><td style="padding: 5px;">${name}</td><td style="padding: 5px; text-align: left;">人员(${name})</td></tr>`;
             });
+            // 二等奖
             winners.tier2.forEach(name => {
-                csvContent += `二等奖,${name},人员(${name})\r\n`;
+                excelContent += `<tr style="height: 30px; text-align: center;"><td style="color: #ff9800; font-weight: bold; padding: 5px;">🥈 二等奖</td><td style="padding: 5px;">${name}</td><td style="padding: 5px; text-align: left;">人员(${name})</td></tr>`;
             });
+            // 三等奖
             winners.tier3.forEach(name => {
-                csvContent += `三等奖,${name},人员(${name})\r\n`;
+                excelContent += `<tr style="height: 30px; text-align: center;"><td style="color: #2196f3; font-weight: bold; padding: 5px;">🥉 三等奖</td><td style="padding: 5px;">${name}</td><td style="padding: 5px; text-align: left;">人员(${name})</td></tr>`;
             });
 
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            excelContent += `</table></body></html>`;
+
+            const blob = new Blob([excelContent], { type: 'application/vnd.ms-excel;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
             link.setAttribute("href", url);
-            link.setAttribute("download", `潇湘府聚餐抽奖_中奖名单.csv`);
+            link.setAttribute("download", `潇湘府聚餐抽奖_中奖名单.xls`);
             link.style.visibility = 'hidden';
             document.body.appendChild(link);
             link.click();
