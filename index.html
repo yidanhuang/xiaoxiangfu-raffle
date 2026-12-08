@@ -509,9 +509,15 @@
                 <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">米家健康好物养生抽奖 • 97名打工人同乐</p>
             </div>
         </div>
-        <div class="venue-info">
-            地点：<strong>潇湘府（上地店）</strong> | 北京海淀区创业路6号1层1042<br>
-            时间：今日 <strong>18:30</strong>
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <div style="display: flex; gap: 8px;">
+                <button class="btn-secondary" style="padding: 8px 16px; font-size: 13px; border-radius: 8px; border-color: rgba(255,103,0,0.3);" onclick="copyWinners()">📋 一键复制名单</button>
+                <button class="btn-secondary" style="padding: 8px 16px; font-size: 13px; border-radius: 8px; background-color: rgba(255, 103, 0, 0.15); border-color: var(--primary-color); color: var(--primary-color);" onclick="exportWinners()">📥 导出 Excel</button>
+            </div>
+            <div class="venue-info">
+                地点：<strong>潇湘府（上地店）</strong> | 北京海淀区创业路6号1层1042<br>
+                时间：今日 <strong>18:30</strong>
+            </div>
         </div>
     </header>
 
@@ -1019,21 +1025,27 @@
                 return;
             }
 
-            let textContent = "奖项\t姓名\t中奖登记格式\r\n";
+            let textContent = "姓名\t奖项\t中奖登记格式\t奖品名称\r\n";
+            
+            // 一等奖
             winners.tier1.forEach(name => {
-                textContent += `一等奖\t${name}\t人员(${name})\r\n`;
+                textContent += `${name}\t一等奖\t人员(${name})\t米家智能颈部按摩仪\r\n`;
             });
+            // 二等奖
             winners.tier2.forEach(name => {
-                textContent += `二等奖\t${name}\t人员(${name})\r\n`;
+                const item = (winners.tier2.indexOf(name) < 5) ? "米家恒温电水壶 2" : "米家智能体脂秤 S400";
+                textContent += `${name}\t二等奖\t人员(${name})\t${item}\r\n`;
             });
+            // 三等奖
             winners.tier3.forEach(name => {
-                textContent += `三等奖\t${name}\t人员(${name})\r\n`;
+                const item = (winners.tier3.indexOf(name) < 15) ? "乐范护腰美姿坐垫" : "米家迷你保温杯 (350ml)";
+                textContent += `${name}\t三等奖\t人员(${name})\t${item}\r\n`;
             });
 
             // 优先使用 Clipboard API 异步复制
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(textContent).then(() => {
-                    alert("📋 中奖名单已成功复制到剪贴板！可以直接 Ctrl+V 粘贴到 Excel 表格、飞书文档或微信/飞书聊天群中。");
+                    alert("📋 中奖名单已成功复制到剪贴板！\n\n数据包含：【姓名、奖项、中奖登记格式、具体奖品名称】。\n可以直接 Ctrl+V 粘贴到 Excel、飞书文档中！");
                 }).catch(err => {
                     fallbackCopy(textContent);
                 });
@@ -1051,7 +1063,7 @@
             textarea.select();
             try {
                 document.execCommand("copy");
-                alert("📋 中奖名单已成功复制到剪贴板！可以直接 Ctrl+V 粘贴到 Excel 或飞书文档中。");
+                alert("📋 中奖名单已成功复制到剪贴板！\n\n数据包含：【姓名、奖项、中奖登记格式、具体奖品名称】。\n可以直接 Ctrl+V 粘贴到 Excel 或飞书文档中！");
             } catch (e) {
                 alert("复制失败，请手动选择公示名单进行复制。");
             }
@@ -1073,19 +1085,25 @@
             excelContent += `<table border="1" style="border-collapse: collapse; border: 1px solid #e0e0e0; font-size: 14px;">`;
             
             excelContent += `<tr style="background-color: #ff6700; color: #ffffff; font-weight: bold; text-align: center; height: 35px;">`;
-            excelContent += `<th style="padding: 10px; width: 120px;">奖项</th>`;
             excelContent += `<th style="padding: 10px; width: 150px;">人员姓名</th>`;
-            excelContent += `<th style="padding: 10px; width: 220px;">中奖登记格式</th>`;
+            excelContent += `<th style="padding: 10px; width: 120px;">奖项</th>`;
+            excelContent += `<th style="padding: 10px; width: 200px;">中奖登记格式</th>`;
+            excelContent += `<th style="padding: 10px; width: 250px;">奖品名称</th>`;
             excelContent += `</tr>`;
 
+            // 一等奖
             winners.tier1.forEach(name => {
-                excelContent += `<tr style="height: 30px; text-align: center;"><td style="color: #f44336; font-weight: bold; padding: 5px;">🏆 一等奖</td><td style="padding: 5px;">${name}</td><td style="padding: 5px; text-align: left;">人员(${name})</td></tr>`;
+                excelContent += `<tr style="height: 30px; text-align: center;"><td style="padding: 5px;">${name}</td><td style="color: #f44336; font-weight: bold; padding: 5px;">🏆 一等奖</td><td style="padding: 5px; text-align: left;">人员(${name})</td><td style="padding: 5px; text-align: left;">米家智能颈部按摩仪</td></tr>`;
             });
+            // 二等奖
             winners.tier2.forEach(name => {
-                excelContent += `<tr style="height: 30px; text-align: center;"><td style="color: #ff9800; font-weight: bold; padding: 5px;">🥈 二等奖</td><td style="padding: 5px;">${name}</td><td style="padding: 5px; text-align: left;">人员(${name})</td></tr>`;
+                const item = (winners.tier2.indexOf(name) < 5) ? "米家恒温电水壶 2" : "米家智能体脂秤 S400";
+                excelContent += `<tr style="height: 30px; text-align: center;"><td style="padding: 5px;">${name}</td><td style="color: #ff9800; font-weight: bold; padding: 5px;">🥈 二等奖</td><td style="padding: 5px; text-align: left;">人员(${name})</td><td style="padding: 5px; text-align: left;">${item}</td></tr>`;
             });
+            // 三等奖
             winners.tier3.forEach(name => {
-                excelContent += `<tr style="height: 30px; text-align: center;"><td style="color: #2196f3; font-weight: bold; padding: 5px;">🥉 三等奖</td><td style="padding: 5px;">${name}</td><td style="padding: 5px; text-align: left;">人员(${name})</td></tr>`;
+                const item = (winners.tier3.indexOf(name) < 15) ? "乐范护腰美姿坐垫" : "米家迷你保温杯 (350ml)";
+                excelContent += `<tr style="height: 30px; text-align: center;"><td style="padding: 5px;">${name}</td><td style="color: #2196f3; font-weight: bold; padding: 5px;">🥉 三等奖</td><td style="padding: 5px; text-align: left;">人员(${name})</td><td style="padding: 5px; text-align: left;">${item}</td></tr>`;
             });
 
             excelContent += `</table></body></html>`;
