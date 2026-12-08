@@ -625,7 +625,10 @@
                         <span>🏆 中奖记录</span>
                         <span style="font-size: 11px; font-weight: normal; color: var(--accent-gold);" id="history-total">已登记：0 人</span>
                     </div>
-                    <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px; border-radius: 8px; flex: none;" onclick="exportWinners()">导出名单</button>
+                    <div style="display: flex; gap: 6px; flex: none;">
+                        <button class="btn-secondary" style="padding: 4px 8px; font-size: 11px; border-radius: 6px;" onclick="copyWinners()">一键复制</button>
+                        <button class="btn-secondary" style="padding: 4px 8px; font-size: 11px; border-radius: 6px; background-color: rgba(255, 103, 0, 0.1); border-color: rgba(255, 103, 0, 0.2); color: var(--primary-color);" onclick="exportWinners()">导出Excel</button>
+                    </div>
                 </div>
                 <div class="records-list" id="records-list">
                     
@@ -1008,6 +1011,53 @@
             calibrateBatchSelector();
         }
 
+        // --- 一键复制中奖名单到剪贴板 ---
+        function copyWinners() {
+            const totalWinnersCount = winners.tier1.length + winners.tier2.length + winners.tier3.length;
+            if (totalWinnersCount === 0) {
+                alert("当前还没有产生中奖名单，无法复制！");
+                return;
+            }
+
+            let textContent = "奖项\t姓名\t中奖登记格式\r\n";
+            winners.tier1.forEach(name => {
+                textContent += `一等奖\t${name}\t人员(${name})\r\n`;
+            });
+            winners.tier2.forEach(name => {
+                textContent += `二等奖\t${name}\t人员(${name})\r\n`;
+            });
+            winners.tier3.forEach(name => {
+                textContent += `三等奖\t${name}\t人员(${name})\r\n`;
+            });
+
+            // 优先使用 Clipboard API 异步复制
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textContent).then(() => {
+                    alert("📋 中奖名单已成功复制到剪贴板！可以直接 Ctrl+V 粘贴到 Excel 表格、飞书文档或微信/飞书聊天群中。");
+                }).catch(err => {
+                    fallbackCopy(textContent);
+                });
+            } else {
+                fallbackCopy(textContent);
+            }
+        }
+
+        // 兼容低版本或安全限制浏览器（如微信/飞书内置浏览器）的辅助复制函数
+        function fallbackCopy(text) {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.style.position = "fixed";  // 避免滚动页面
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                alert("📋 中奖名单已成功复制到剪贴板！可以直接 Ctrl+V 粘贴到 Excel 或飞书文档中。");
+            } catch (e) {
+                alert("复制失败，请手动选择公示名单进行复制。");
+            }
+            document.body.removeChild(textarea);
+        }
+
         // --- 导出中奖名单为 Excel (XLS) 格式 ---
         function exportWinners() {
             const totalWinnersCount = winners.tier1.length + winners.tier2.length + winners.tier3.length;
@@ -1016,43 +1066,54 @@
                 return;
             }
 
-            // 🌟 核心：使用 Office XML-HTML 格式导出真正的 .xls (Excel) 文件，带网格线和精致的小米橙表头样式
+            // 🌟 核心：使用 Office XML-HTML 格式，带网格线和精致的小米橙表头样式
             let excelContent = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">`;
             excelContent += `<head><meta charset="utf-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>中奖名单</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head>`;
             excelContent += `<body style="font-family: sans-serif;">`;
             excelContent += `<table border="1" style="border-collapse: collapse; border: 1px solid #e0e0e0; font-size: 14px;">`;
             
-            // 表头样式：小米橙背景，白色粗体字
             excelContent += `<tr style="background-color: #ff6700; color: #ffffff; font-weight: bold; text-align: center; height: 35px;">`;
             excelContent += `<th style="padding: 10px; width: 120px;">奖项</th>`;
             excelContent += `<th style="padding: 10px; width: 150px;">人员姓名</th>`;
             excelContent += `<th style="padding: 10px; width: 220px;">中奖登记格式</th>`;
             excelContent += `</tr>`;
 
-            // 一等奖
             winners.tier1.forEach(name => {
                 excelContent += `<tr style="height: 30px; text-align: center;"><td style="color: #f44336; font-weight: bold; padding: 5px;">🏆 一等奖</td><td style="padding: 5px;">${name}</td><td style="padding: 5px; text-align: left;">人员(${name})</td></tr>`;
             });
-            // 二等奖
             winners.tier2.forEach(name => {
                 excelContent += `<tr style="height: 30px; text-align: center;"><td style="color: #ff9800; font-weight: bold; padding: 5px;">🥈 二等奖</td><td style="padding: 5px;">${name}</td><td style="padding: 5px; text-align: left;">人员(${name})</td></tr>`;
             });
-            // 三等奖
             winners.tier3.forEach(name => {
                 excelContent += `<tr style="height: 30px; text-align: center;"><td style="color: #2196f3; font-weight: bold; padding: 5px;">🥉 三等奖</td><td style="padding: 5px;">${name}</td><td style="padding: 5px; text-align: left;">人员(${name})</td></tr>`;
             });
 
             excelContent += `</table></body></html>`;
 
-            const blob = new Blob([excelContent], { type: 'application/vnd.ms-excel;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement("a");
-            link.setAttribute("href", url);
-            link.setAttribute("download", `潇湘府聚餐抽奖_中奖名单.xls`);
-            link.style.visibility = 'hidden';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            try {
+                // 🌟 使用 Base64 双通道转换：能强力穿透微信、飞书、企业内网内置浏览器的沙箱，强制浏览器识别并保存为带扩展名的真实文件
+                const base64Content = btoa(unescape(encodeURIComponent(excelContent)));
+                const dataUri = 'data:application/vnd.ms-excel;charset=utf-8;base64,' + base64Content;
+                
+                const link = document.createElement("a");
+                link.setAttribute("href", dataUri);
+                link.setAttribute("download", `潇湘府聚餐抽奖_中奖名单.xls`);
+                link.style.visibility = 'hidden';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } catch (e) {
+                // 回退通道
+                const blob = new Blob([excelContent], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.setAttribute("href", url);
+                link.setAttribute("download", `潇湘府聚餐抽奖_中奖名单.xls`);
+                link.style.visibility = 'hidden';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
         }
 
         // --- 系统重置逻辑 ---
