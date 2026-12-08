@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>“拒绝蕉绿·健康打工” 潇湘府聚餐抽奖系统</title>
+    <style>
+        :root {
+            --primary-color: #ff6700; /* 小米橙 */
+            --bg-color: #0d0e15;
+            --card-bg: #161824;
+            --text-color: #ffffff;
+            --text-muted: #8c92ac;
+            --accent-green: #00e676;
+            --accent-gold: #ffd700;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* 顶部导航与标题 */
+        header {
+            background: linear-gradient(180deg, rgba(22, 24, 36, 0.9) 0%, rgba(13, 14, 21, 0.8) 100%);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 103, 0, 0.15);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .logo-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            background-color: var(--primary-color);
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 22px;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(255, 103, 0, 0.5);
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #ff8c42 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .venue-info {
+            text-align: right;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .venue-info strong {
+            color: var(--primary-color);
+        }
+
+        /* 布局主容器 */
+        .container {
+            display: flex;
+            flex: 1;
+            padding: 25px 40px;
+            gap: 25px;
+            max-width: 1800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* 左侧/右侧控制区 & 展示区 */
+        .main-board {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .side-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 450px;
+        }
+
+        /* 卡片通用样式 */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: transparent;
+        }
+
+        /* 奖项指示高亮线 */
+        .card.active-stage::before {
+            background-color: var(--primary-color);
+        }
+
+        /* 核心滚动展示大屏幕 */
+        .screen-card {
+            background: radial-gradient(circle at center, #1b1e32 0%, #0e101b 100%);
+            border: 2px solid rgba(255, 103, 0, 0.3);
+            box-shadow: 0 0 40px rgba(255, 103, 0, 0.1);
+            height: 380px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .current-prize-tag {
+            font-size: 16px;
+            color: var(--primary-color);
+            background-color: rgba(255, 103, 0, 0.1);
+            padding: 6px 16px;
+            border-radius: 30px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 103, 0, 0.2);
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .scroll-name-display {
+            font-size: 72px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3), 0 0 40px rgba(255, 103, 0, 0.2);
+            transition: transform 0.1s ease;
+        }
+
+        .scroll-name-display.rolling {
+            color: var(--primary-color);
+            text-shadow: 0 0 20px rgba(255, 103, 0, 0.5);
+            transform: scale(1.05);
+        }
+
+        /* 奖项设置与进度 */
+        .stage-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-color);
+        }
+
+        .progress-bar-container {
+            background-color: rgba(255, 255, 255, 0.05);
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar-fill {
+            background: linear-gradient(90deg, #ff8c42 0%, var(--primary-color) 100%);
+            width: 0%;
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        /* 抽奖控制台 */
+        .controls-card {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+        }
+
+        button {
+            border: none;
+            outline: none;
+            cursor: pointer;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff8c42 0%, var(--primary-color) 100%);
+            color: #fff;
+            padding: 18px 36px;
+            flex: 2;
+            font-size: 20px;
+            box-shadow: 0 6px 20px rgba(255, 103, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 103, 0, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(1px);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-color);
+            padding: 12px 24px;
+            flex: 1;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-danger {
+            background-color: rgba(244, 67, 54, 0.1);
+            color: #f44336;
+            border: 1px solid rgba(244, 67, 54, 0.2);
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 8px;
+        }
+
+        .btn-danger:hover {
+            background-color: rgba(244, 67, 54, 0.2);
+        }
+
+        .batch-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: rgba(255, 255, 255, 0.02);
+            padding: 10px 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .batch-selector span {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .radio-label {
+            cursor: pointer;
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+
+        .radio-input {
+            display: none;
+        }
+
+        .radio-input:checked + .radio-label {
+            background-color: var(--primary-color);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(255, 103, 0, 0.2);
+        }
+
+        /* 状态汇总面板 */
+        .status-panel {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 5px;
+        }
+
+        .status-box {
+            flex: 1;
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .status-box .value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .status-box .label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* 奖项结构信息 */
+        .prize-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background-color: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .prize-item.active {
+            border-color: var(--primary-color);
+            background-color: rgba(255, 103, 0, 0.03);
+            box-shadow: 0 4px 15px rgba(255, 103, 0, 0.05);
+        }
+
+        .prize-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .prize-name {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .prize-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .prize-count-badge {
+            background-color: rgba(255, 255, 255, 0.08);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .prize-item.active .prize-count-badge {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        /* 抽中纪录板块 */
+        .records-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .records-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .records-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 480px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        /* 滚动条美化 */
+        .records-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .records-list::-webkit-scrollbar-thumb {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+        }
+
+        .record-tier-group {
+            margin-bottom: 15px;
+        }
+
+        .record-tier-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .record-names-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .record-item-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .record-item-card span {
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        /* 全屏Canvas烟花图层 */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 1200px) {
+            .container {
+                flex-direction: column;
+                padding: 15px;
+            }
+            .side-panel {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部标题栏 -->
+    <header>
+        <div class="logo-title">
+            <div class="logo">米</div>
+            <div>
+                <h1>“拒绝蕉绿·健康打工” 潇湘府聚餐抽奖系统</h1>
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">米家健康好物养生抽奖 • 97名打工人同乐</p>
+            </div>
+        </div>
+        <div class="venue-info">
+            地点：<strong>潇湘府（上地店）</strong> | 北京海淀区创业路6号1层1042<br>
+            时间：今日 <strong>18:30</strong>
+        </div>
+    </header>
+
+    <!-- 主交互区 -->
+    <div class="container">
+        
+        <!-- 左侧核心抽奖区 -->
+        <div class="main-board">
+            
+            <!-- 核心滚动展示屏 -->
+            <div class="card screen-card active-stage" id="screen">
+                <div class="current-prize-tag" id="prize-tag">准备抽奖</div>
+                <div class="scroll-name-display" id="display-box">等待开奖</div>
+            </div>
+
+            <!-- 抽奖控制面板 -->
+            <div class="card controls-card">
+                <div class="stage-title">
+                    <span id="control-panel-title">当前进程：三等奖 抽取</span>
+                    <span style="font-size: 14px; font-weight: normal; color: var(--text-muted);" id="drawn-ratio">已完成：0 / 30 人</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="progress-fill"></div>
+                </div>
+
+                <!-- 连抽/单抽 选项 -->
+                <div class="batch-selector">
+                    <span>抽奖人数：</span>
+                    <div class="radio-group" id="batch-radios">
+                        <input type="radio" id="batch-1" name="batch" value="1" checked class="radio-input">
+                        <label for="batch-1" class="radio-label">单抽 (1人)</label>
+
+                        <input type="radio" id="batch-5" name="batch" value="5" class="radio-input">
+                        <label for="batch-5" class="radio-label">五连抽 (5人)</label>
+
+                        <input type="radio" id="batch-10" name="batch" value="10" class="radio-input">
+                        <label for="batch-10" class="radio-label">十连抽 (10人)</label>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn-primary" id="btn-draw" onclick="toggleDraw()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        开始抽奖
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 右侧信息与中奖记录区 -->
+        <div class="side-panel">
+            
+            <!-- 人员状况面板 -->
+            <div class="card">
+                <div class="stage-title">团队概况</div>
+                <div class="status-panel">
+                    <div class="status-box">
+                        <div class="value" id="count-total">97</div>
+                        <div class="label">总人数</div>
+                    </div>
+                    <div class="status-box">
+                        <div class="value" id="count-remaining">97</div>
+                        <div class="label">待抽奖</div>
+                    </div>
+                    <div class="status-box">
+                        <div class="value" id="count-winners" style="color: var(--accent-green)">0</div>
+                        <div class="label">已中奖</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 奖项详细规格 -->
+            <div class="card">
+                <div class="stage-title">奖项设定与状态</div>
+                
+                <div class="prize-item active" id="item-tier3">
+                    <div class="prize-info">
+                        <div class="prize-name">三等奖 (舒压与便携补水)</div>
+                        <div class="prize-desc">乐范人体工学坐垫 / 迷你保温杯 (各15个)</div>
+                    </div>
+                    <div class="prize-count-badge" id="badge-tier3">剩余 30 个</div>
+                </div>
+
+                <div class="prize-item" id="item-tier2">
+                    <div class="prize-info">
+                        <div class="prize-name">二等奖 (能量与体脂监测)</div>
+                        <div class="prize-desc">米家恒温电水壶 2 / 智能体脂秤 S400 (各5个)</div>
+                    </div>
+                    <div class="prize-count-badge" id="badge-tier2">等待抽取</div>
+                </div>
+
+                <div class="prize-item" id="item-tier1">
+                    <div class="prize-info">
+                        <div class="prize-name">一等奖 (科技护航颈椎)</div>
+                        <div class="prize-desc">米家智能颈部按摩仪 (2台)</div>
+                    </div>
+                    <div class="prize-count-badge" id="badge-tier1">等待抽取</div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                    <span style="font-size: 11px; color: var(--text-muted);">注：必须先抽三等奖 -> 二等奖 -> 一等奖</span>
+                    <button class="btn-danger" onclick="resetSystem()">重置系统数据</button>
+                </div>
+            </div>
+
+            <!-- 中奖记录面板 -->
+            <div class="card" style="flex: 1;">
+                <div class="records-title" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span>🏆 中奖记录</span>
+                        <span style="font-size: 11px; font-weight: normal; color: var(--accent-gold);" id="history-total">已登记：0 人</span>
+                    </div>
+                    <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px; border-radius: 8px; flex: none;" onclick="exportWinners()">导出名单</button>
+                </div>
+                <div class="records-list" id="records-list">
+                    
+                    <!-- 一等奖记录组 -->
+                    <div class="record-tier-group" id="group-tier1" style="display: none;">
+                        <div class="record-tier-title">🥇 一等奖 (米家智能颈椎按摩仪)</div>
+                        <div class="record-names-container" id="winners-tier1"></div>
+                    </div>
+
+                    <!-- 二等奖记录组 -->
+                    <div class="record-tier-group" id="group-tier2" style="display: none;">
+                        <div class="record-tier-title">🥈 二等奖 (恒温电水壶 2 / 体脂秤 S400)</div>
+                        <div class="record-names-container" id="winners-tier2"></div>
+                    </div>
+
+                    <!-- 三等奖记录组 -->
+                    <div class="record-tier-group" id="group-tier3" style="display: none;">
+                        <div class="record-tier-title">🥉 三等奖 (美姿坐垫 / 迷你保温杯)</div>
+                        <div class="record-names-container" id="winners-tier3"></div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- 烟花 Canvas 容器 -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <script>
+        // --- 完整人员名单清单 (97人，已清洗 leading @ 符号和前后空白) ---
+        const ALL_PEOPLE = [
+            "韩志策", "张祚铖", "何旭尧", "刘晨宇", "孙馨愉", "李佳睿", "刘佳欣", "熊思羽",
+            "Qi3 Qi 祁琦", "Yang17 Gao 高阳", "陈炯陸", "聂鸿翔", "岳振兴", "王浩", "张昭", "李沛涵",
+            "张苗苗", "刘园园", "印思佳", "李亚利", "王新宇", "王飞", "赵贺", "康海心",
+            "马双双", "雷国才", "贾鑫淼", "方雪惠", "智伟航", "刘炳昊", "赵均儒", "Hao25 Zhang 张浩",
+            "陈春祥", "肖贺方", "张锐宁", "巩春柳", "赵佳怡", "林晓红", "徐卓逸", "王月丽",
+            "朱成荣", "王胜", "张志彬", "薛招", "孔沛东", "舒梓锋", "郭晓泽", "胡伟国",
+            "狄艳辉", "苏宏", "冯博", "张家铭", "申晴", "高明", "王愈", "左梦君",
+            "吴文喆", "张杰", "韩生虎", "郎嘉勋", "湛关漪", "霍厚路", "秦艳", "姚骏",
+            "蔡佳宇", "钱家黎", "董荷香", "王国军", "Fly Yang 杨飞", "杨亚超", "孟旭东", "罗达",
+            "Hui5 Zhao 赵慧", "侯梦军", "吴特", "黄秀伟", "黄乙丹", "sujin", "楼金科", "史旭",
+            "牛泽洲", "张莎莎", "晋峰", "孙吉嘉", "赵泽中", "李鹏飞", "苏雨", "董林",
+            "崔可欣", "刘雪琦", "张潇潇", "邵现云", "武海苗", "王文雨", "宫丽霏", "彭乔楚",
+            "田聪"
+        ];
+
+        // --- 奖项配置 ---
+        const CONFIG = {
+            tier3: { name: "三等奖", max: 30, desc: "乐范人体工学坐垫 / 迷你保温杯" },
+            tier2: { name: "二等奖", max: 10, desc: "米家恒温电水壶 2 / 智能体脂秤 S400" },
+            tier1: { name: "一等奖", max: 2,  desc: "米家智能颈部按摩仪" }
+        };
+
+        // --- 系统状态变量 ---
+        let currentTier = "tier3"; // 只能从 tier3 -> tier2 -> tier1 递进
+        let pool = [...ALL_PEOPLE]; // 剩余待抽奖候选池
+        let winners = {
+            tier3: [],
+            tier2: [],
+            tier1: []
+        };
+        let isRolling = false;
+        let rollInterval = null;
+        let currentDrawCount = 1; // 当前连抽设定
+
+        // --- 音效播放器 (Web Audio API 纯代码合成，无需任何外置mp3文件) ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playBeep(freq, duration, type = "sine") {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                // 忽略浏览器自动播放限制导致的音频错误
+            }
+        }
+
+        function playRollSound() {
+            playBeep(600, 0.05, "triangle");
+        }
+
+        function playWinSound() {
+            // 简单的塔达凯旋和弦
+            const now = audioCtx.currentTime;
+            playBeep(523.25, 0.15, "square"); // C5
+            setTimeout(() => playBeep(659.25, 0.15, "square"), 150); // E5
+            setTimeout(() => playBeep(783.99, 0.15, "square"), 300); // G5
+            setTimeout(() => playBeep(1046.50, 0.4, "square"), 450); // C6
+        }
+
+        // --- 初始化 & 缓存持久化恢复 ---
+        window.onload = function() {
+            loadState();
+            syncUI();
+            setupBatchSelector();
+            initConfetti();
+        };
+
+        function saveState() {
+            localStorage.setItem("mcts_raffle_pool", JSON.stringify(pool));
+            localStorage.setItem("mcts_raffle_winners", JSON.stringify(winners));
+            localStorage.setItem("mcts_raffle_tier", currentTier);
+        }
+
+        function loadState() {
+            const cachedPool = localStorage.getItem("mcts_raffle_pool");
+            const cachedWinners = localStorage.getItem("mcts_raffle_winners");
+            const cachedTier = localStorage.getItem("mcts_raffle_tier");
+
+            if (cachedPool && cachedWinners && cachedTier) {
+                pool = JSON.parse(cachedPool);
+                winners = JSON.parse(cachedWinners);
+                currentTier = cachedTier;
+            } else {
+                // 初次运行，保存默认状态
+                saveState();
+            }
+        }
+
+        // --- 核心UI联动控制 ---
+        function syncUI() {
+            // 人员概况数量更新
+            document.getElementById("count-total").innerText = ALL_PEOPLE.length;
+            document.getElementById("count-remaining").innerText = pool.length;
+            const totalWinnersCount = winners.tier1.length + winners.tier2.length + winners.tier3.length;
+            document.getElementById("count-winners").innerText = totalWinnersCount;
+            document.getElementById("history-total").innerText = `已登记：${totalWinnersCount} 人`;
+
+            // 更新并校准当前正在抽取的奖项状态
+            calibrateCurrentTier();
+
+            // 侧边栏奖项卡片激活高亮 & 数量信息更新
+            updatePrizeCards();
+
+            // 主展示区标题、标签及进度条更新
+            updateProgressBar();
+
+            // 渲染中奖历史纪录到右下侧公示栏
+            renderHistory();
+        }
+
+        // 确定应该抽取哪个阶段。强制先抽三等奖 -> 再二等奖 -> 再一等奖
+        function calibrateCurrentTier() {
+            const t3Count = winners.tier3.length;
+            const t2Count = winners.tier2.length;
+            const t1Count = winners.tier1.length;
+
+            if (t3Count < CONFIG.tier3.max) {
+                currentTier = "tier3";
+            } else if (t2Count < CONFIG.tier2.max) {
+                currentTier = "tier2";
+            } else if (t1Count < CONFIG.tier1.max) {
+                currentTier = "tier1";
+            } else {
+                currentTier = "ended";
+            }
+        }
+
+        function updatePrizeCards() {
+            const tiers = ["tier3", "tier2", "tier1"];
+            tiers.forEach(t => {
+                const item = document.getElementById(`item-${t}`);
+                const badge = document.getElementById(`badge-${t}`);
+                item.classList.remove("active");
+
+                const drawn = winners[t].length;
+                const max = CONFIG[t].max;
+
+                if (currentTier === t) {
+                    item.classList.add("active");
+                    badge.innerText = `抽取中 (${drawn} / ${max})`;
+                } else if (drawn >= max) {
+                    badge.innerText = "已抽取完毕 ✅";
+                    badge.style.backgroundColor = "rgba(0, 230, 118, 0.15)";
+                    badge.style.color = "var(--accent-green)";
+                } else {
+                    badge.innerText = `待抽取 (${max}人)`;
+                    badge.style.backgroundColor = "rgba(255, 255, 255, 0.08)";
+                    badge.style.color = "var(--text-muted)";
+                }
+            });
+        }
+
+        function updateProgressBar() {
+            const progressFill = document.getElementById("progress-fill");
+            const drawnRatio = document.getElementById("drawn-ratio");
+            const controlTitle = document.getElementById("control-panel-title");
+            const prizeTag = document.getElementById("prize-tag");
+
+            if (currentTier === "ended") {
+                progressFill.style.width = "100%";
+                drawnRatio.innerText = "全部奖项已抽取完毕！";
+                controlTitle.innerText = "聚餐盛典 • 抽奖圆满结束";
+                prizeTag.innerText = "🎉 抽奖圆满结束 🎉";
+                document.getElementById("btn-draw").disabled = true;
+                document.getElementById("btn-draw").style.opacity = 0.5;
+                document.getElementById("display-box").innerText = "恭喜全体中奖者！";
+                return;
+            }
+
+            const currentDrawn = winners[currentTier].length;
+            const currentMax = CONFIG[currentTier].max;
+            const percent = (currentDrawn / currentMax) * 100;
+
+            progressFill.style.width = `${percent}%`;
+            drawnRatio.innerText = `已完成：${currentDrawn} / ${currentMax} 人`;
+            controlTitle.innerText = `当前进程：${CONFIG[currentTier].name} 抽取`;
+            prizeTag.innerText = `🔥 正在抽取：${CONFIG[currentTier].name} 🔥`;
+        }
+
+        // 连抽选择按钮事件监听
+        function setupBatchSelector() {
+            const radios = document.getElementsByName("batch");
+            radios.forEach(r => {
+                r.addEventListener("change", function(e) {
+                    currentDrawCount = parseInt(e.target.value);
+                });
+            });
+        }
+
+        // 控制连抽单选组在不同奖项时的可用性（如二等奖最多支持5连，一等奖只支持单抽）
+        function calibrateBatchSelector() {
+            if (currentTier === "ended") return;
+            const batch5 = document.getElementById("batch-5");
+            const batch10 = document.getElementById("batch-10");
+            const label5 = document.querySelector("label[for='batch-5']");
+            const label10 = document.querySelector("label[for='batch-10']");
+
+            // 重设默认值
+            batch5.disabled = false;
+            batch10.disabled = false;
+            label5.style.opacity = "1";
+            label10.style.opacity = "1";
+
+            const leftInTier = CONFIG[currentTier].max - winners[currentTier].length;
+
+            if (currentTier === "tier2") {
+                // 二等奖只有10个名额，关闭10连抽
+                batch10.disabled = true;
+                label10.style.opacity = "0.3";
+                if (currentDrawCount > 5) {
+                    document.getElementById("batch-5").checked = true;
+                    currentDrawCount = 5;
+                }
+            } else if (currentTier === "tier1") {
+                // 一等奖只有2个名额，仅限单抽
+                batch5.disabled = true;
+                batch10.disabled = true;
+                label5.style.opacity = "0.3";
+                label10.style.opacity = "0.3";
+                document.getElementById("batch-1").checked = true;
+                currentDrawCount = 1;
+            }
+
+            // 如果本轮剩余抽取人数小于设定值
+            if (leftInTier < currentDrawCount) {
+                if (leftInTier >= 5) {
+                    document.getElementById("batch-5").checked = true;
+                    currentDrawCount = 5;
+                } else {
+                    document.getElementById("batch-1").checked = true;
+                    currentDrawCount = 1;
+                }
+            }
+        }
+
+        // --- 抽奖核心逻辑 ---
+        function toggleDraw() {
+            if (currentTier === "ended") return;
+
+            // 限制单次抽奖名额不能超过奖项剩余人数
+            const leftInTier = CONFIG[currentTier].max - winners[currentTier].length;
+            if (currentDrawCount > leftInTier) {
+                alert(`该奖项本轮仅剩 ${leftInTier} 个名额，请调小连抽人数！`);
+                return;
+            }
+
+            // 限制候选池人数不足情况
+            if (pool.length < currentDrawCount) {
+                alert(`剩余待抽奖池人数不足 ${currentDrawCount} 人，无法开启抽奖！`);
+                return;
+            }
+
+            const btn = document.getElementById("btn-draw");
+            const display = document.getElementById("display-box");
+
+            if (!isRolling) {
+                // 开始滚动
+                isRolling = true;
+                btn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect></svg> 停止抽奖`;
+                btn.style.background = "linear-gradient(135deg, #f44336 0%, #d32f2f 100%)";
+                btn.style.boxShadow = "0 6px 20px rgba(244, 67, 54, 0.3)";
+                display.classList.add("rolling");
+
+                // 开始高速刷新显示
+                rollInterval = setInterval(() => {
+                    if (currentDrawCount === 1) {
+                        display.innerText = pool[Math.floor(Math.random() * pool.length)];
+                    } else {
+                        // 连抽多名字随机变换展示
+                        let tempNames = [];
+                        for (let i = 0; i < currentDrawCount; i++) {
+                            tempNames.push(pool[Math.floor(Math.random() * pool.length)]);
+                        }
+                        display.innerText = tempNames.join(" | ");
+                    }
+                    playRollSound();
+                }, 60);
+
+            } else {
+                // 停止滚动并出结果
+                clearInterval(rollInterval);
+                isRolling = false;
+                btn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> 开始抽奖`;
+                btn.style.background = "linear-gradient(135deg, #ff8c42 0%, var(--primary-color) 100%)";
+                btn.style.boxShadow = "0 6px 20px rgba(255, 103, 0, 0.3)";
+                display.classList.remove("rolling");
+
+                // 从待中奖池中随机摘除中奖者
+                let roundWinners = [];
+                for (let i = 0; i < currentDrawCount; i++) {
+                    const randomIndex = Math.floor(Math.random() * pool.length);
+                    const winnerName = pool.splice(randomIndex, 1)[0];
+                    roundWinners.push(winnerName);
+                    winners[currentTier].push(winnerName);
+                }
+
+                // 播放胜利凯旋声效和渲染彩纸喷花
+                playWinSound();
+                triggerConfetti();
+
+                // 呈现最终中奖名字
+                if (currentDrawCount === 1) {
+                    display.innerHTML = `<span style="color: var(--accent-gold); font-size: 84px; animation: popIn 0.4s ease;">${roundWinners[0]}</span>`;
+                } else {
+                    display.innerHTML = `<div style="color: var(--accent-gold); font-size: 42px; line-height: 1.4; animation: popIn 0.4s ease;">${roundWinners.join(" &nbsp;•&nbsp; ")}</div>`;
+                }
+
+                // 同步数据与更新历史记录
+                saveState();
+                syncUI();
+            }
+        }
+
+        // --- 中奖记录公示渲染 ---
+        function renderHistory() {
+            const tiers = ["tier3", "tier2", "tier1"];
+            
+            tiers.forEach(t => {
+                const group = document.getElementById(`group-${t}`);
+                const container = document.getElementById(`winners-${t}`);
+                container.innerHTML = "";
+
+                if (winners[t].length > 0) {
+                    group.style.display = "block";
+                    winners[t].forEach((name, idx) => {
+                        const card = document.createElement("div");
+                        card.className = "record-item-card";
+                        // 严格按用户格式输出：人员(姓名)
+                        card.innerHTML = `人员(<span>${name}</span>)`;
+                        container.appendChild(card);
+                    });
+                } else {
+                    group.style.display = "none";
+                }
+            });
+
+            // 自动将连抽选项上限同步为剩余名额
+            calibrateBatchSelector();
+        }
+
+        // --- 导出中奖名单为 Excel (CSV) 格式 ---
+        function exportWinners() {
+            const totalWinnersCount = winners.tier1.length + winners.tier2.length + winners.tier3.length;
+            if (totalWinnersCount === 0) {
+                alert("当前还没有产生中奖名单，无法导出！");
+                return;
+            }
+
+            let csvContent = "\ufeff"; // 🌟 加入 UTF-8 BOM，防止 Excel 打开中文乱码
+            csvContent += "奖项,人员姓名,中奖登记格式\r\n";
+
+            // 按一、二、三等奖顺序导出
+            winners.tier1.forEach(name => {
+                csvContent += `一等奖,${name},人员(${name})\r\n`;
+            });
+            winners.tier2.forEach(name => {
+                csvContent += `二等奖,${name},人员(${name})\r\n`;
+            });
+            winners.tier3.forEach(name => {
+                csvContent += `三等奖,${name},人员(${name})\r\n`;
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", `潇湘府聚餐抽奖_中奖名单.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // --- 系统重置逻辑 ---
+        function resetSystem() {
+            if (confirm("⚠️ 确定要重置所有抽奖状态和记录吗？重置后所有已抽中的名单将会被清空并放回候选池。此操作不可逆！")) {
+                localStorage.removeItem("mcts_raffle_pool");
+                localStorage.removeItem("mcts_raffle_winners");
+                localStorage.removeItem("mcts_raffle_tier");
+                
+                pool = [...ALL_PEOPLE];
+                winners = {
+                    tier3: [],
+                    tier2: [],
+                    tier1: []
+                };
+                currentTier = "tier3";
+                isRolling = false;
+                if (rollInterval) clearInterval(rollInterval);
+
+                document.getElementById("btn-draw").disabled = false;
+                document.getElementById("btn-draw").style.opacity = 1;
+                document.getElementById("display-box").innerText = "等待开奖";
+                
+                saveState();
+                syncUI();
+                alert("抽奖系统已成功恢复到初始就绪状态！");
+            }
+        }
+
+        // --- Canvas 极简粒子烟花动画特效 ---
+        let canvas, ctx, particles = [];
+        const colors = ["#ff6700", "#ff8c42", "#ffd700", "#00e676", "#29b6f6", "#ec407a"];
+
+        function initConfetti() {
+            canvas = document.getElementById("confetti-canvas");
+            ctx = canvas.getContext("2d");
+            resizeCanvas();
+            window.addEventListener("resize", resizeCanvas);
+        }
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function triggerConfetti() {
+            const pCount = 150;
+            for (let i = 0; i < pCount; i++) {
+                particles.push({
+                    x: canvas.width / 2 + (Math.random() - 0.5) * 200,
+                    y: canvas.height * 0.4,
+                    vx: (Math.random() - 0.5) * 15,
+                    vy: (Math.random() - 1) * 15,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    decay: Math.random() * 0.02 + 0.015,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10
+                });
+            }
+            if (particles.length === pCount) {
+                tickConfetti();
+            }
+        }
+
+        function tickConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.3; // 重力加速度
+                p.vx *= 0.98; // 摩擦力
+                p.alpha -= p.decay;
+                p.rotation += p.rotationSpeed;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                ctx.restore();
+            }
+
+            if (particles.length > 0) {
+                requestAnimationFrame(tickConfetti);
+            }
+        }
+    </script>
+</body>
+</html>
