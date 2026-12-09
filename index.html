@@ -1042,6 +1042,15 @@
                 textContent += `${name}\t三等奖\t人员(${name})\t${item}\r\n`;
             });
 
+            // 🌟 自动合流：如果大奖（共42人）全部抽完，将剩下的 55 人也作为“阳光奖”自动输出！实现100%全员覆盖！
+            if (totalWinnersCount === 42) {
+                let remainingPool = [...pool];
+                remainingPool.forEach((name, idx) => {
+                    const item = (idx < 20) ? "米家不锈钢指甲刀五件套" : "小米小色彩双肩包 (10L)";
+                    textContent += `${name}\t阳光奖\t人员(${name})\t${item}\r\n`;
+                });
+            }
+
             // 优先使用 Clipboard API 异步复制
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(textContent).then(() => {
@@ -1105,6 +1114,15 @@
                 const item = (winners.tier3.indexOf(name) < 15) ? "乐范护腰美姿坐垫" : "米家迷你保温杯 (350ml)";
                 excelContent += `<tr style="height: 30px; text-align: center;"><td style="padding: 5px;">${name}</td><td style="color: #2196f3; font-weight: bold; padding: 5px;">🥉 三等奖</td><td style="padding: 5px; text-align: left;">人员(${name})</td><td style="padding: 5px; text-align: left;">${item}</td></tr>`;
             });
+
+            // 🌟 自动合流：如果大奖全部抽完，将剩下的 55 人也作为“阳光奖”自动输出到 Excel 
+            if (totalWinnersCount === 42) {
+                let remainingPool = [...pool];
+                remainingPool.forEach((name, idx) => {
+                    const item = (idx < 20) ? "米家不锈钢指甲刀五件套" : "小米小色彩双肩包 (10L)";
+                    excelContent += `<tr style="height: 30px; text-align: center;"><td style="padding: 5px;">${name}</td><td style="color: #4caf50; font-weight: bold; padding: 5px;">☀️ 阳光奖</td><td style="padding: 5px; text-align: left;">人员(${name})</td><td style="padding: 5px; text-align: left;">${item}</td></tr>`;
+                });
+            }
 
             excelContent += `</table></body></html>`;
 
