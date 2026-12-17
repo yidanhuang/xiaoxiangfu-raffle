@@ -670,19 +670,31 @@
     <canvas id="confetti-canvas"></canvas>
 
     <script>
-        // --- 完整人员名单清单 (97人，已清洗 leading @ 符号和前后空白) ---
+        // --- 完整人员名单清单 (包含部门信息用于均衡抽奖) ---
         const ALL_PEOPLE = [
-            "韩志策", "张祚铖", "何旭尧", "刘晨宇", "孙馨愉", "李佳睿", "Qi3 Qi 祁琦", "陈炯陸",
-            "岳振兴", "王浩", "张昭", "李沛涵", "张苗苗", "刘园园", "印思佳", "刘俊男",
-            "王新宇", "王飞", "赵贺", "康海心", "马双双", "雷国才", "贾鑫淼", "方雪惠",
-            "智伟航", "刘炳昊", "钱卓", "肖贺方", "张锐宁", "巩春柳", "赵佳怡", "林晓红",
-            "徐卓逸", "王月丽", "朱成荣", "王胜", "李欢", "王诗谣", "孔沛东", "舒梓锋",
-            "郭晓泽", "蔡旭梅", "车帅", "苏宏", "冯博", "张家铭", "王愈", "左梦君",
-            "吴文喆", "韩生虎", "郎嘉勋", "霍厚路", "秦艳", "姚骏", "蔡佳宇", "钱家黎",
-            "董荷香", "王国军", "Fly Yang 杨飞", "孟旭东", "薛招", "孟超", "张鹏飞", "吴特",
-            "黄秀伟", "黄乙丹", "史旭", "牛泽洲", "张莎莎", "晋峰", "叶利超", "赵泽中",
-            "李鹏飞", "苏雨", "马静", "刘雪琦", "张潇潇", "邵现云", "武海苗", "王文雨",
-            "宫丽霏", "彭乔楚", "田聪", "刘雪琦", "孔丽玮", "杨绍娜", "韩英楠", "张文立", "乌琼"
+            {n: "韩志策", d: "项目管理"}, {n: "张祚铖", d: "项目管理"}, {n: "何旭尧", d: "项目管理"}, {n: "刘晨宇", d: "可靠性"},
+            {n: "孙馨愉", d: "可靠性"}, {n: "李佳睿", d: "可靠性"}, {n: "Qi3 Qi 祁琦", d: "辐射"}, {n: "陈炯陸", d: "辐射"},
+            {n: "岳振兴", d: "辐射"}, {n: "王浩", d: "射频"}, {n: "张昭", d: "射频"}, {n: "李沛涵", d: "射频"},
+            {n: "张苗苗", d: "射频"}, {n: "刘园园", d: "系统测试"}, {n: "印思佳", d: "系统测试"}, {n: "刘俊男", d: "系统测试"},
+            {n: "王新宇", d: "系统测试"}, {n: "王飞", d: "系统测试"}, {n: "赵贺", d: "系统测试"}, {n: "康海心", d: "单体"},
+            {n: "马双双", d: "单体"}, {n: "雷国才", d: "基带"}, {n: "贾鑫淼", d: "基带"}, {n: "方雪惠", d: "基带"},
+            {n: "智伟航", d: "基带"}, {n: "刘炳昊", d: "基带"}, {n: "钱卓", d: "基带"}, {n: "肖贺方", d: "认证&准入"},
+            {n: "张锐宁", d: "认证&准入"}, {n: "巩春柳", d: "认证&准入"}, {n: "赵佳怡", d: "认证&准入"}, {n: "林晓红", d: "认证&准入"},
+            {n: "徐卓逸", d: "认证&准入"}, {n: "王月丽", d: "项目管理"}, {n: "朱成荣", d: "OS框架"}, {n: "王胜", d: "系统测试"},
+            {n: "李欢", d: "系统测试"}, {n: "王诗谣", d: "系统测试"}, {n: "孔沛东", d: "多媒体"}, {n: "舒梓锋", d: "系统测试"},
+            {n: "郭晓泽", d: "系统测试"}, {n: "蔡旭梅", d: "系统测试"}, {n: "车帅", d: "系统测试"}, {n: "苏宏", d: "系统测试"},
+            {n: "冯博", d: "系统测试"}, {n: "张家铭", d: "系统测试"}, {n: "王愈", d: "多媒体"}, {n: "左梦君", d: "多媒体"},
+            {n: "吴文喆", d: "多媒体"}, {n: "韩生虎", d: "通信系统"}, {n: "郎嘉勋", d: "通信系统"}, {n: "霍厚路", d: "通信系统"},
+            {n: "秦艳", d: "项目管理"}, {n: "姚骏", d: "系统测试"}, {n: "蔡佳宇", d: "系统测试"}, {n: "钱家黎", d: "系统测试"},
+            {n: "董荷香", d: "系统测试"}, {n: "王国军", d: "系统测试"}, {n: "Fly Yang 杨飞", d: "OS框架"}, {n: "孟旭东", d: "通信系统"},
+            {n: "薛招", d: "通信系统"}, {n: "孟超", d: "多媒体"}, {n: "张鹏飞", d: "多媒体"}, {n: "吴特", d: "项目管理"},
+            {n: "黄秀伟", d: "项目管理"}, {n: "黄乙丹", d: "项目管理"}, {n: "史旭", d: "系统测试"}, {n: "牛泽洲", d: "系统测试"},
+            {n: "张莎莎", d: "系统测试"}, {n: "晋峰", d: "系统测试"}, {n: "叶利超", d: "系统测试"}, {n: "赵泽中", d: "系统测试"},
+            {n: "李鹏飞", d: "多媒体"}, {n: "苏雨", d: "多媒体"}, {n: "马静", d: "多媒体"}, {n: "刘雪琦", d: "多媒体"},
+            {n: "张潇潇", d: "OS框架"}, {n: "邵现云", d: "通信系统"}, {n: "武海苗", d: "架构部"}, {n: "王文雨", d: "项目管理"},
+            {n: "宫丽霏", d: "项目管理"}, {n: "彭乔楚", d: "项目管理"}, {n: "田聪", d: "项目管理"}, {n: "刘雪琦", d: "多媒体"},
+            {n: "孔丽玮", d: "多媒体"}, {n: "杨绍娜", d: "多媒体"}, {n: "韩英楠", d: "项目管理"}, {n: "张文立", d: "项目管理"},
+            {n: "乌琼", d: "项目管理"}
         ];
 
         // --- 奖项配置 ---
@@ -799,148 +811,16 @@
             renderHistory();
         }
 
-        // 确定应该抽取哪个阶段。强制先抽三等奖 -> 再二等奖 -> 再一等奖
-        function calibrateCurrentTier() {
-            const t3Count = winners.tier3.length;
-            const t2Count = winners.tier2.length;
-            const t1Count = winners.tier1.length;
-
-            if (t3Count < CONFIG.tier3.max) {
-                currentTier = "tier3";
-            } else if (t2Count < CONFIG.tier2.max) {
-                currentTier = "tier2";
-            } else if (t1Count < CONFIG.tier1.max) {
-                currentTier = "tier1";
-            } else {
-                currentTier = "ended";
-            }
-        }
-
-        function updatePrizeCards() {
-            const tiers = ["tier3", "tier2", "tier1"];
-            tiers.forEach(t => {
-                const item = document.getElementById(`item-${t}`);
-                const badge = document.getElementById(`badge-${t}`);
-                item.classList.remove("active");
-
-                const drawn = winners[t].length;
-                const max = CONFIG[t].max;
-
-                if (currentTier === t) {
-                    item.classList.add("active");
-                    badge.innerText = `抽取中 (${drawn} / ${max})`;
-                } else if (drawn >= max) {
-                    badge.innerText = "已抽取完毕 ✅";
-                    badge.style.backgroundColor = "rgba(0, 230, 118, 0.15)";
-                    badge.style.color = "var(--accent-green)";
-                } else {
-                    badge.innerText = `待抽取 (${max}人)`;
-                    badge.style.backgroundColor = "rgba(255, 255, 255, 0.08)";
-                    badge.style.color = "var(--text-muted)";
-                }
-            });
-        }
-
-        function updateProgressBar() {
-            const progressFill = document.getElementById("progress-fill");
-            const drawnRatio = document.getElementById("drawn-ratio");
-            const controlTitle = document.getElementById("control-panel-title");
-            const prizeTag = document.getElementById("prize-tag");
-
-            if (currentTier === "ended") {
-                progressFill.style.width = "100%";
-                drawnRatio.innerText = "全部奖项已抽取完毕！";
-                controlTitle.innerText = "聚餐盛典 • 抽奖圆满结束";
-                prizeTag.innerText = "🎉 抽奖圆满结束 🎉";
-                document.getElementById("btn-draw").disabled = true;
-                document.getElementById("btn-draw").style.opacity = 0.5;
-                // 不再自动覆盖大屏幕文字，保留最后一名中奖者的显示
-                return;
-            }
-
-            const currentDrawn = winners[currentTier].length;
-            const currentMax = CONFIG[currentTier].max;
-            const percent = (currentDrawn / currentMax) * 100;
-
-            progressFill.style.width = `${percent}%`;
-            drawnRatio.innerText = `已完成：${currentDrawn} / ${currentMax} 人`;
-            controlTitle.innerText = `当前进程：${CONFIG[currentTier].name} 抽取`;
-            prizeTag.innerText = `🔥 正在抽取：${CONFIG[currentTier].name} 🔥`;
-        }
-
-        // 连抽选择按钮事件监听
-        function setupBatchSelector() {
-            const radios = document.getElementsByName("batch");
-            radios.forEach(r => {
-                r.addEventListener("change", function(e) {
-                    currentDrawCount = parseInt(e.target.value);
-                });
-            });
-        }
-
-        // 控制连抽单选组在不同奖项时的可用性（如二等奖最多支持5连，一等奖只支持单抽）
-        function calibrateBatchSelector() {
-            if (currentTier === "ended") return;
-            const batch5 = document.getElementById("batch-5");
-            const batch10 = document.getElementById("batch-10");
-            const label5 = document.querySelector("label[for='batch-5']");
-            const label10 = document.querySelector("label[for='batch-10']");
-
-            // 重设默认值
-            batch5.disabled = false;
-            batch10.disabled = false;
-            label5.style.opacity = "1";
-            label10.style.opacity = "1";
-
-            const leftInTier = CONFIG[currentTier].max - winners[currentTier].length;
-
-            if (currentTier === "tier2") {
-                // 二等奖只有10个名额，关闭10连抽
-                batch10.disabled = true;
-                label10.style.opacity = "0.3";
-                if (currentDrawCount > 5) {
-                    document.getElementById("batch-5").checked = true;
-                    currentDrawCount = 5;
-                }
-            } else if (currentTier === "tier1") {
-                // 一等奖改为默认抽取 2 人
-                const batch2 = document.getElementById("batch-2");
-                const label2 = document.querySelector("label[for='batch-2']");
-                
-                batch5.disabled = true;
-                batch10.disabled = true;
-                label5.style.opacity = "0.3";
-                label10.style.opacity = "0.3";
-                
-                // 自动选中 2 人模式
-                document.getElementById("batch-2").checked = true;
-                currentDrawCount = 2;
-            }
-
-            // 如果本轮剩余抽取人数小于设定值
-            if (leftInTier < currentDrawCount) {
-                if (leftInTier >= 5) {
-                    document.getElementById("batch-5").checked = true;
-                    currentDrawCount = 5;
-                } else {
-                    document.getElementById("batch-1").checked = true;
-                    currentDrawCount = 1;
-                }
-            }
-        }
-
-        // --- 抽奖核心逻辑 ---
+        // --- 抽奖核心逻辑（支持部门均衡） ---
         function toggleDraw() {
             if (currentTier === "ended") return;
 
-            // 限制单次抽奖名额不能超过奖项剩余人数
             const leftInTier = CONFIG[currentTier].max - winners[currentTier].length;
             if (currentDrawCount > leftInTier) {
                 alert(`该奖项本轮仅剩 ${leftInTier} 个名额，请调小连抽人数！`);
                 return;
             }
 
-            // 限制候选池人数不足情况
             if (pool.length < currentDrawCount) {
                 alert(`剩余待抽奖池人数不足 ${currentDrawCount} 人，无法开启抽奖！`);
                 return;
@@ -950,22 +830,19 @@
             const display = document.getElementById("display-box");
 
             if (!isRolling) {
-                // 开始滚动
                 isRolling = true;
                 btn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect></svg> 停止抽奖`;
                 btn.style.background = "linear-gradient(135deg, #f44336 0%, #d32f2f 100%)";
                 btn.style.boxShadow = "0 6px 20px rgba(244, 67, 54, 0.3)";
                 display.classList.add("rolling");
 
-                // 开始高速刷新显示
                 rollInterval = setInterval(() => {
                     if (currentDrawCount === 1) {
-                        display.innerText = pool[Math.floor(Math.random() * pool.length)];
+                        display.innerText = pool[Math.floor(Math.random() * pool.length)].n;
                     } else {
-                        // 连抽多名字随机变换展示
                         let tempNames = [];
                         for (let i = 0; i < currentDrawCount; i++) {
-                            tempNames.push(pool[Math.floor(Math.random() * pool.length)]);
+                            tempNames.push(pool[Math.floor(Math.random() * pool.length)].n);
                         }
                         display.innerText = tempNames.join(" | ");
                     }
@@ -973,7 +850,6 @@
                 }, 60);
 
             } else {
-                // 停止滚动并出结果
                 clearInterval(rollInterval);
                 isRolling = false;
                 btn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> 开始抽奖`;
@@ -981,27 +857,58 @@
                 btn.style.boxShadow = "0 6px 20px rgba(255, 103, 0, 0.3)";
                 display.classList.remove("rolling");
 
-                // 从待中奖池中随机摘除中奖者
                 let roundWinners = [];
+                
+                // 🌟 核心：部门均衡算法
+                // 将当前候选池按部门分组
+                const groups = {};
+                pool.forEach(p => {
+                    if (!groups[p.d]) groups[p.d] = [];
+                    groups[p.d].push(p);
+                });
+                
+                // 获取所有有人的部门列表，并随机打乱部门顺序
+                let depts = Object.keys(groups).sort(() => Math.random() - 0.5);
+                let deptIndex = 0;
+
                 for (let i = 0; i < currentDrawCount; i++) {
-                    const randomIndex = Math.floor(Math.random() * pool.length);
-                    const winnerName = pool.splice(randomIndex, 1)[0];
-                    roundWinners.push(winnerName);
-                    winners[currentTier].push(winnerName);
+                    // 如果所有部门都轮完了，重置并重新打乱
+                    if (deptIndex >= depts.length) {
+                        depts = depts.filter(d => groups[d].length > 0).sort(() => Math.random() - 0.5);
+                        deptIndex = 0;
+                    }
+
+                    const targetDept = depts[deptIndex];
+                    const targetGroup = groups[targetDept];
+                    
+                    // 从选定部门中随机抽一人
+                    const winnerIdxInGroup = Math.floor(Math.random() * targetGroup.length);
+                    const winner = targetGroup.splice(winnerIdxInGroup, 1)[0];
+                    
+                    // 从主池中移除
+                    const idxInPool = pool.findIndex(p => p.n === winner.n && p.d === winner.d);
+                    pool.splice(idxInPool, 1);
+                    
+                    roundWinners.push(winner.n);
+                    winners[currentTier].push(winner.n);
+
+                    // 如果该部门抽光了，移除该部门
+                    if (targetGroup.length === 0) {
+                        depts.splice(deptIndex, 1);
+                    } else {
+                        deptIndex++;
+                    }
                 }
 
-                // 播放胜利凯旋声效和渲染彩纸喷花
                 playWinSound();
                 triggerConfetti();
 
-                // 呈现最终中奖名字
                 if (currentDrawCount === 1) {
                     display.innerHTML = `<span style="color: var(--accent-gold); font-size: 84px; animation: popIn 0.4s ease;">${roundWinners[0]}</span>`;
                 } else {
                     display.innerHTML = `<div style="color: var(--accent-gold); font-size: 42px; line-height: 1.4; animation: popIn 0.4s ease;">${roundWinners.join(" &nbsp;•&nbsp; ")}</div>`;
                 }
 
-                // 同步数据与更新历史记录
                 saveState();
                 syncUI();
             }
