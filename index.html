@@ -547,10 +547,7 @@
                 <div class="batch-selector">
                     <span>抽奖人数：</span>
                     <div class="radio-group" id="batch-radios">
-                        <input type="radio" id="batch-1" name="batch" value="1" checked class="radio-input">
-                        <label for="batch-1" class="radio-label">单抽 (1人)</label>
-
-                        <input type="radio" id="batch-2" name="batch" value="2" class="radio-input">
+                        <input type="radio" id="batch-2" name="batch" value="2" checked class="radio-input">
                         <label for="batch-2" class="radio-label">连抽 (2人)</label>
 
                         <input type="radio" id="batch-5" name="batch" value="5" class="radio-input">
@@ -714,7 +711,7 @@
         };
         let isRolling = false;
         let rollInterval = null;
-        let currentDrawCount = 1; // 当前连抽设定
+        let currentDrawCount = 2; // 当前连抽设定
 
         // --- 音效播放器 (Web Audio API 纯代码合成，无需任何外置mp3文件) ---
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -939,6 +936,53 @@
 
             // 自动将连抽选项上限同步为剩余名额
             calibrateBatchSelector();
+        }
+
+        // 控制连抽单选组在不同奖项时的可用性
+        function calibrateBatchSelector() {
+            if (currentTier === "ended") return;
+            
+            const batch2 = document.getElementById("batch-2");
+            const batch5 = document.getElementById("batch-5");
+            const batch10 = document.getElementById("batch-10");
+            const label2 = document.querySelector("label[for='batch-2']");
+            const label5 = document.querySelector("label[for='batch-5']");
+            const label10 = document.querySelector("label[for='batch-10']");
+
+            // 重设状态
+            [batch2, batch5, batch10].forEach(b => b.disabled = false);
+            [label2, label5, label10].forEach(l => l.style.opacity = "1");
+
+            const leftInTier = CONFIG[currentTier].max - winners[currentTier].length;
+
+            if (currentTier === "tier2") {
+                // 二等奖名额少，关闭10连抽
+                batch10.disabled = true;
+                label10.style.opacity = "0.3";
+                if (currentDrawCount > 5) {
+                    batch5.checked = true;
+                    currentDrawCount = 5;
+                }
+            } else if (currentTier === "tier1") {
+                // 一等奖仅限 2 人连抽
+                batch5.disabled = true;
+                batch10.disabled = true;
+                label5.style.opacity = "0.3";
+                label10.style.opacity = "0.3";
+                batch2.checked = true;
+                currentDrawCount = 2;
+            }
+
+            // 兜底：如果名额少于当前设定的连抽数，自动降级
+            if (leftInTier < currentDrawCount) {
+                if (leftInTier >= 5) {
+                    batch5.checked = true;
+                    currentDrawCount = 5;
+                } else if (leftInTier >= 2) {
+                    batch2.checked = true;
+                    currentDrawCount = 2;
+                }
+            }
         }
 
         // --- 一键复制中奖名单到剪贴板 ---
