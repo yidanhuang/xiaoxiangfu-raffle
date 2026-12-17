@@ -851,7 +851,7 @@
                 prizeTag.innerText = "🎉 抽奖圆满结束 🎉";
                 document.getElementById("btn-draw").disabled = true;
                 document.getElementById("btn-draw").style.opacity = 0.5;
-                document.getElementById("display-box").innerText = "恭喜全体中奖者！";
+                // 不再自动覆盖大屏幕文字，保留最后一名中奖者的显示
                 return;
             }
 
