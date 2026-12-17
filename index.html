@@ -754,11 +754,22 @@
             const cachedTier = localStorage.getItem("mcts_raffle_tier");
 
             if (cachedPool && cachedWinners && cachedTier) {
-                pool = JSON.parse(cachedPool);
-                winners = JSON.parse(cachedWinners);
-                currentTier = cachedTier;
+                const tempPool = JSON.parse(cachedPool);
+                const tempWinners = JSON.parse(cachedWinners);
+                const totalInCache = tempPool.length + tempWinners.tier1.length + tempWinners.tier2.length + tempWinners.tier3.length;
+                
+                // 校验：如果缓存中的总人数与当前名单不符，强制重置，防止名单更新后页面数据对不上
+                if (totalInCache !== ALL_PEOPLE.length) {
+                    pool = [...ALL_PEOPLE];
+                    winners = { tier3: [], tier2: [], tier1: [] };
+                    currentTier = "tier3";
+                    saveState();
+                } else {
+                    pool = tempPool;
+                    winners = tempWinners;
+                    currentTier = cachedTier;
+                }
             } else {
-                // 初次运行，保存默认状态
                 saveState();
             }
         }
