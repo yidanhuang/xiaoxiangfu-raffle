@@ -949,38 +949,46 @@
             const label5 = document.querySelector("label[for='batch-5']");
             const label10 = document.querySelector("label[for='batch-10']");
 
-            // 重设状态
+            // 1. 先重置所有按钮为可用状态
             [batch2, batch5, batch10].forEach(b => b.disabled = false);
             [label2, label5, label10].forEach(l => l.style.opacity = "1");
 
             const leftInTier = CONFIG[currentTier].max - winners[currentTier].length;
 
-            if (currentTier === "tier2") {
-                // 二等奖名额少，关闭10连抽
+            // 2. 根据当前奖项剩余名额，变灰不可选的选项
+            if (leftInTier < 10) {
                 batch10.disabled = true;
                 label10.style.opacity = "0.3";
-                if (currentDrawCount > 5) {
-                    batch5.checked = true;
-                    currentDrawCount = 5;
-                }
-            } else if (currentTier === "tier1") {
-                // 一等奖仅限 2 人连抽
+            }
+            if (leftInTier < 5) {
+                batch5.disabled = true;
+                label5.style.opacity = "0.3";
+            }
+            if (leftInTier < 2) {
+                batch2.disabled = true;
+                label2.style.opacity = "0.3";
+            }
+
+            // 3. 自动强制切换逻辑
+            // 如果是一等奖阶段，强制锁定 2 人
+            if (currentTier === "tier1") {
                 batch5.disabled = true;
                 batch10.disabled = true;
                 label5.style.opacity = "0.3";
                 label10.style.opacity = "0.3";
                 batch2.checked = true;
                 currentDrawCount = 2;
-            }
-
-            // 兜底：如果名额少于当前设定的连抽数，自动降级
-            if (leftInTier < currentDrawCount) {
+            } 
+            // 如果当前选中的连抽人数大于剩余名额，自动下调
+            else if (currentDrawCount > leftInTier) {
                 if (leftInTier >= 5) {
                     batch5.checked = true;
                     currentDrawCount = 5;
                 } else if (leftInTier >= 2) {
                     batch2.checked = true;
                     currentDrawCount = 2;
+                } else {
+                    currentDrawCount = 1; // 仅剩最后1人
                 }
             }
         }
