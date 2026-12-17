@@ -248,7 +248,10 @@
                 </div>
                 
                 <div style="flex: 1; display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
-                    <h3 style="margin-bottom: 10px; font-size: 15px;">📜 中奖历史</h3>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h3 style="font-size: 15px;">📜 中奖历史</h3>
+                        <button id="bonus-toggle-btn" class="btn-tool" style="font-size: 10px; padding: 2px 8px;" onclick="toggleBonusMode()">开启补抽模式</button>
+                    </div>
                     <div class="records-list" id="records-list"></div>
                 </div>
 
@@ -300,6 +303,7 @@
         let isRolling = false;
         let rollInterval = null;
         let currentDrawCount = 2;
+        let isBonusMode = false; // 追加抽奖模式标志
 
         window.onload = function() {
             initData();
@@ -337,17 +341,46 @@
 
         function syncUI() {
             const t3 = winners.tier3.length, t2 = winners.tier2.length, t1 = winners.tier1.length;
-            if (t3 < CONFIG.tier3.max) currentTier = "tier3";
-            else if (t2 < CONFIG.tier2.max) currentTier = "tier2";
-            else if (t1 < CONFIG.tier1.max) currentTier = "tier1";
-            else currentTier = "ended";
+            
+            // 如果不在补抽模式，才进行自动奖项切换
+            if (!isBonusMode) {
+                if (t3 < CONFIG.tier3.max) currentTier = "tier3";
+                else if (t2 < CONFIG.tier2.max) currentTier = "tier2";
+                else if (t1 < CONFIG.tier1.max) currentTier = "tier1";
+                else currentTier = "ended";
+            }
 
             document.getElementById("count-remaining").innerText = pool.length;
-            document.getElementById("count-winners").innerText = t1+t2+t3;
+            document.getElementById("count-winners").innerText = t1+t2+t3 + (winners.bonus ? winners.bonus.length : 0);
             
             updateProgressUI();
             renderWinnersHistory();
             calibrateSelector();
+        }
+
+        function toggleBonusMode() {
+            const btn = document.getElementById("bonus-toggle-btn");
+            if (!isBonusMode) {
+                if (confirm("是否开启“补抽模式”？\n开启后将解除奖项名额限制，改为单人补抽，适用于处理中奖者未到场的情况。")) {
+                    isBonusMode = true;
+                    currentTier = "bonus";
+                    if (!winners.bonus) winners.bonus = [];
+                    btn.innerText = "退出补抽模式";
+                    btn.style.backgroundColor = "rgba(0, 230, 118, 0.2)";
+                    btn.style.borderColor = "var(--accent-green)";
+                    btn.style.color = "var(--accent-green)";
+                    document.getElementById("btn-draw").disabled = false;
+                    currentDrawCount = 1; // 补抽强制单抽
+                    syncUI();
+                }
+            } else {
+                isBonusMode = false;
+                btn.innerText = "开启补抽模式";
+                btn.style.backgroundColor = "";
+                btn.style.borderColor = "";
+                btn.style.color = "";
+                syncUI();
+            }
         }
 
         function updateProgressUI() {
@@ -364,6 +397,14 @@
                 item.innerHTML = `<div><h4>${CONFIG[t].full}</h4><p>${CONFIG[t].desc}</p></div><div class="prize-badge">${winners[t].length} / ${CONFIG[t].max}</div>`;
                 list.appendChild(item);
             });
+
+            if (isBonusMode) {
+                fill.style.width = "100%";
+                ratio.innerText = winners.bonus.length;
+                title.innerText = "当前模式：补抽/追加奖 (单抽)";
+                tag.innerText = "🎁 现场补抽进行中...";
+                return;
+            }
 
             if (currentTier === "ended") {
                 fill.style.width = "100%";
@@ -384,6 +425,10 @@
 
         function calibrateSelector() {
             if (currentTier === "ended") return;
+            if (isBonusMode) {
+                // 补抽模式下锁定单抽 1 人 (通过代码逻辑确保，UI上暂时不显示切换)
+                return;
+            }
             const left = CONFIG[currentTier].max - winners[currentTier].length;
             const b10 = document.getElementById("b10"), b5 = document.getElementById("b5"), b2 = document.getElementById("b2");
             b10.disabled = (left < 10);
@@ -402,14 +447,22 @@
         }
 
         function startRolling() {
-            const left = CONFIG[currentTier].max - winners[currentTier].length;
-            if (currentDrawCount > left) return alert("名额不足！");
+            const left = isBonusMode ? pool.length : (CONFIG[currentTier].max - winners[currentTier].length);
+            if (currentDrawCount > left) return alert("待抽名额不足！");
+            
             isRolling = true;
-            document.getElementById("btn-draw").innerText = "停止抽奖 (STOP)";
-            document.getElementById("btn-draw").style.background = "linear-gradient(135deg, #f44336, #d32f2f)";
+            const btn = document.getElementById("btn-draw");
+            btn.innerText = "停止抽奖 (STOP)";
+            btn.style.background = "linear-gradient(135deg, #f44336, #d32f2f)";
+            
             rollInterval = setInterval(() => {
                 const temp = [];
-                for(let i=0; i<Math.min(currentDrawCount, 3); i++) temp.push(pool[Math.floor(Math.random()*pool.length)].n);
+                // 滚动的视觉展示逻辑
+                const rollSize = Math.min(pool.length, 3);
+                for(let i=0; i < rollSize; i++) {
+                    const rand = pool[Math.floor(Math.random()*pool.length)];
+                    if (rand) temp.push(rand.n);
+                }
                 document.getElementById("display-box").innerText = temp.join(" | ");
             }, 60);
         }
@@ -453,10 +506,17 @@
         function renderWinnersHistory() {
             const list = document.getElementById("records-list");
             list.innerHTML = "";
-            ["tier1", "tier2", "tier3"].forEach(t => {
-                if (winners[t].length === 0) return;
+            
+            const allTiers = ["tier1", "tier2", "tier3"];
+            if (isBonusMode || (winners.bonus && winners.bonus.length > 0)) {
+                allTiers.unshift("bonus"); // 把补抽放在最上面展示
+            }
+
+            allTiers.forEach(t => {
+                if (!winners[t] || winners[t].length === 0) return;
+                const tierName = t === "bonus" ? "补抽/追加奖" : CONFIG[t].name;
                 const section = document.createElement("div");
-                section.innerHTML = `<div class="record-tier-title"><span>${CONFIG[t].name}</span><span style="font-weight:normal; font-size:11px;">已中奖: ${winners[t].length}人</span></div>`;
+                section.innerHTML = `<div class="record-tier-title"><span>${tierName}</span><span style="font-weight:normal; font-size:11px;">已中奖: ${winners[t].length}人</span></div>`;
                 const grid = document.createElement("div");
                 grid.className = "record-names-grid";
                 winners[t].forEach(name => {
@@ -472,10 +532,13 @@
 
         function copyWinners() {
             let text = "姓名\t奖项\t部门\r\n";
-            ["tier1", "tier2", "tier3"].forEach(t => {
+            const allTiers = ["tier1", "tier2", "tier3", "bonus"];
+            allTiers.forEach(t => {
+                if(!winners[t]) return;
                 winners[t].forEach(name => {
                     const p = ALL_PEOPLE.find(x => x.n === name);
-                    text += `${name}\t${CONFIG[t].name}\t${p ? p.d : '未知'}\r\n`;
+                    const tierName = t === "bonus" ? "补抽/追加奖" : CONFIG[t].name;
+                    text += `${name}\t${tierName}\t${p ? p.d : '未知'}\r\n`;
                 });
             });
             navigator.clipboard.writeText(text).then(() => alert("名单已成功复制！"));
@@ -483,10 +546,13 @@
 
         function exportWinners() {
             let csv = "\uFEFF姓名,奖项,部门\n";
-            ["tier1", "tier2", "tier3"].forEach(t => {
+            const allTiers = ["tier1", "tier2", "tier3", "bonus"];
+            allTiers.forEach(t => {
+                if(!winners[t]) return;
                 winners[t].forEach(name => {
                     const p = ALL_PEOPLE.find(x => x.n === name);
-                    csv += `${name},${CONFIG[t].name},${p ? p.d : '未知'}\n`;
+                    const tierName = t === "bonus" ? "补抽/追加奖" : CONFIG[t].name;
+                    csv += `${name},${tierName},${p ? p.d : '未知'}\n`;
                 });
             });
             const link = document.createElement("a");
