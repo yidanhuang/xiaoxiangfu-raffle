@@ -40,15 +40,9 @@
 
         .logo {
             background-color: var(--primary-color);
-            width: 42px;
-            height: 42px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 22px;
-            color: #fff;
+            width: 42px; height: 42px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; font-size: 22px; color: #fff;
             box-shadow: 0 0 15px rgba(255, 103, 0, 0.5);
         }
 
@@ -60,13 +54,8 @@
         }
 
         .container {
-            display: flex;
-            flex: 1;
-            padding: 25px 40px;
-            gap: 25px;
-            max-width: 1800px;
-            margin: 0 auto;
-            width: 100%;
+            display: flex; flex: 1; padding: 25px 40px; gap: 25px;
+            max-width: 1800px; margin: 0 auto; width: 100%;
         }
 
         .main-board { flex: 2; display: flex; flex-direction: column; gap: 20px; }
@@ -84,38 +73,26 @@
         .screen-card {
             background: radial-gradient(circle at center, #1b1e32 0%, #0e101b 100%);
             border: 2px solid rgba(255, 103, 0, 0.3);
-            min-height: 400px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
+            min-height: 420px;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center;
         }
 
         .current-prize-tag {
-            font-size: 16px;
-            color: var(--primary-color);
+            font-size: 16px; color: var(--primary-color);
             background-color: rgba(255, 103, 0, 0.1);
-            padding: 6px 16px;
-            border-radius: 30px;
-            margin-bottom: 20px;
-            font-weight: 600;
+            padding: 6px 16px; border-radius: 30px; margin-bottom: 25px;
+            font-weight: 600; border: 1px solid rgba(255, 103, 0, 0.2);
         }
 
         .scroll-name-display {
-            font-weight: 800;
-            width: 100%;
-            color: #ffffff;
-            transition: all 0.2s ease;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            gap: 15px;
+            font-weight: 800; width: 100%; color: #ffffff;
+            display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 15px;
         }
 
         .winner-name-node {
             animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
         }
 
         @keyframes popIn {
@@ -125,94 +102,65 @@
 
         .progress-bar-container {
             background-color: rgba(255, 255, 255, 0.05);
-            height: 10px;
-            border-radius: 10px;
-            overflow: hidden;
-            margin: 15px 0;
+            height: 10px; border-radius: 10px; overflow: hidden; margin: 15px 0;
         }
 
         .progress-bar-fill {
             background: linear-gradient(90deg, #ff8c42 0%, var(--primary-color) 100%);
-            width: 0%;
-            height: 100%;
-            transition: width 0.5s ease;
+            width: 0%; height: 100%; transition: width 0.5s ease;
+            box-shadow: 0 0 10px var(--primary-color);
         }
 
-        .batch-selector {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
+        .batch-selector { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
         .radio-group { display: flex; gap: 10px; }
         .radio-input { display: none; }
         .radio-label {
-            cursor: pointer;
-            padding: 8px 20px;
-            border-radius: 8px;
-            font-size: 14px;
-            background-color: rgba(255, 255, 255, 0.05);
-            color: var(--text-muted);
+            cursor: pointer; padding: 10px 20px; border-radius: 8px; font-size: 14px;
+            background-color: rgba(255, 255, 255, 0.05); color: var(--text-muted);
+            transition: all 0.2s; border: 1px solid transparent;
         }
         .radio-input:checked + .radio-label {
-            background-color: var(--primary-color);
-            color: #fff;
+            background-color: var(--primary-color); color: #fff; border-color: rgba(255,255,255,0.2);
         }
-        .radio-input:disabled + .radio-label {
-            opacity: 0.2;
-            cursor: not-allowed;
-        }
+        .radio-input:disabled + .radio-label { opacity: 0.1; cursor: not-allowed; }
 
         .btn-primary {
             background: linear-gradient(135deg, #ff8c42 0%, var(--primary-color) 100%);
-            color: #fff;
-            padding: 20px;
-            width: 100%;
-            font-size: 22px;
-            box-shadow: 0 6px 20px rgba(255, 103, 0, 0.3);
+            color: #fff; padding: 20px; width: 100%; font-size: 22px; font-weight: bold;
+            box-shadow: 0 6px 20px rgba(255, 103, 0, 0.3); border-radius: 12px;
         }
 
         .status-panel { display: flex; gap: 15px; }
         .status-box {
-            flex: 1;
-            background-color: rgba(255, 255, 255, 0.02);
-            padding: 15px;
-            border-radius: 12px;
-            text-align: center;
+            flex: 1; background-color: rgba(255, 255, 255, 0.02);
+            padding: 15px; border-radius: 12px; text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
         }
-        .status-box .value { font-size: 28px; font-weight: 700; color: var(--primary-color); }
+        .status-box .value { font-size: 32px; font-weight: 700; color: var(--primary-color); }
+        .status-box .label { font-size: 12px; color: var(--text-muted); margin-top: 5px; }
 
         .prize-item {
-            padding: 12px;
-            border-radius: 12px;
-            border: 1px solid transparent;
-            margin-bottom: 8px;
+            padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 12px; transition: all 0.3s; background: rgba(255,255,255,0.01);
         }
         .prize-item.active {
-            border-color: var(--primary-color);
-            background-color: rgba(255, 103, 0, 0.05);
+            border-color: var(--primary-color); background-color: rgba(255, 103, 0, 0.08);
+            box-shadow: 0 4px 15px rgba(255, 103, 0, 0.1);
         }
+        .prize-item h4 { font-size: 15px; margin-bottom: 4px; }
+        .prize-item p { font-size: 12px; color: var(--text-muted); }
 
         .records-list {
-            max-height: 400px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+            max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
         }
         .record-item-card {
-            background: rgba(255, 255, 255, 0.03);
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-size: 13px;
+            background: rgba(255, 255, 255, 0.03); padding: 8px 12px; border-radius: 8px;
+            font-size: 13px; display: flex; justify-content: space-between;
         }
 
-        #confetti-canvas {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none; z-index: 1000;
-        }
+        #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1000; }
+        
+        .btn-danger { background: transparent; color: #ff4d4f; border: 1px solid #ff4d4f; padding: 6px; font-size: 11px; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -239,7 +187,7 @@
 
             <div class="card">
                 <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 5px;">
-                    <span id="control-panel-title">当前奖项：加载中...</span>
+                    <span id="control-panel-title">加载中...</span>
                     <span id="drawn-ratio" style="color: var(--text-muted); font-size: 14px;">0 / 30</span>
                 </div>
                 <div class="progress-bar-container">
@@ -248,7 +196,7 @@
 
                 <div class="batch-selector">
                     <span>连抽人数：</span>
-                    <div class="radio-group">
+                    <div class="radio-group" id="batch-group">
                         <input type="radio" id="b2" name="batch" value="2" checked class="radio-input">
                         <label for="b2" class="radio-label">2 人连抽</label>
 
@@ -273,20 +221,16 @@
                     </div>
                     <div class="status-box">
                         <div class="value" id="count-remaining">88</div>
-                        <div class="label">待抽</div>
+                        <div class="label">待抽中</div>
                     </div>
                 </div>
             </div>
 
-            <div class="card">
-                <h3 style="margin-bottom: 15px; font-size: 16px;">奖项进度</h3>
-                <div id="prize-status-list"></div>
-                <button class="btn-danger" style="margin-top: 15px; width: 100%; border-radius: 8px;" onclick="resetSystem()">重置系统数据</button>
-            </div>
-
             <div class="card" style="flex: 1; display: flex; flex-direction: column;">
-                <h3 style="margin-bottom: 15px; font-size: 16px;">🏆 中奖纪录</h3>
-                <div class="records-list" id="records-list"></div>
+                <h3 style="margin-bottom: 15px; font-size: 16px;">🏆 奖项及记录</h3>
+                <div id="prize-status-list" style="margin-bottom: 15px;"></div>
+                <div class="records-list" id="records-list" style="flex:1; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px;"></div>
+                <button class="btn-danger" style="margin-top: 15px; width: 100%; border-radius: 8px;" onclick="resetSystem()">重置系统数据</button>
             </div>
         </div>
     </div>
@@ -294,7 +238,8 @@
     <canvas id="confetti-canvas"></canvas>
 
     <script>
-        const ALL_PEOPLE = [
+        // 原始名单数据清洗
+        const RAW_PEOPLE = [
             {n: "韩志策", d: "项目管理"}, {n: "张祚铖", d: "项目管理"}, {n: "何旭尧", d: "项目管理"}, {n: "刘晨宇", d: "可靠性"},
             {n: "孙馨愉", d: "可靠性"}, {n: "李佳睿", d: "可靠性"}, {n: "Qi3 Qi 祁琦", d: "辐射"}, {n: "陈炯陸", d: "辐射"},
             {n: "岳振兴", d: "辐射"}, {n: "王浩", d: "射频"}, {n: "张昭", d: "射频"}, {n: "李沛涵", d: "射频"},
@@ -320,10 +265,13 @@
             {n: "乌琼", d: "项目管理"}
         ];
 
+        // 确保名字干净
+        const ALL_PEOPLE = RAW_PEOPLE.map(p => ({ n: p.n.trim(), d: p.d.trim() }));
+
         const CONFIG = {
-            tier3: { name: "三等奖", max: 30 },
-            tier2: { name: "二等奖", max: 10 },
-            tier1: { name: "一等奖", max: 2 }
+            tier3: { name: "三等奖", max: 30, full: "三等奖 (舒压补水)", desc: "乐范坐垫 / 迷你保温杯" },
+            tier2: { name: "二等奖", max: 10, full: "二等奖 (能量监测)", desc: "恒温电水壶 2 / 体脂秤 S400" },
+            tier1: { name: "一等奖", max: 2,  full: "一等奖 (护航颈椎)", desc: "米家智能颈部按摩仪" }
         };
 
         let currentTier = "tier3";
@@ -337,21 +285,17 @@
             initData();
             setupEvents();
             syncUI();
+            initConfetti();
         };
 
         function initData() {
-            const cachedPool = localStorage.getItem("raffle_pool_v3");
-            const cachedWinners = localStorage.getItem("raffle_winners_v3");
-            
+            const cachedPool = localStorage.getItem("raffle_p_v5");
+            const cachedWinners = localStorage.getItem("raffle_w_v5");
             if (cachedPool && cachedWinners) {
                 pool = JSON.parse(cachedPool);
                 winners = JSON.parse(cachedWinners);
-                if (pool.length + winners.tier1.length + winners.tier2.length + winners.tier3.length !== ALL_PEOPLE.length) {
-                    resetData();
-                }
-            } else {
-                resetData();
-            }
+                if (pool.length + winners.tier1.length + winners.tier2.length + winners.tier3.length !== ALL_PEOPLE.length) resetData();
+            } else resetData();
         }
 
         function resetData() {
@@ -361,19 +305,20 @@
         }
 
         function saveState() {
-            localStorage.setItem("raffle_pool_v3", JSON.stringify(pool));
-            localStorage.setItem("raffle_winners_v3", JSON.stringify(winners));
+            localStorage.setItem("raffle_p_v5", JSON.stringify(pool));
+            localStorage.setItem("raffle_w_v5", JSON.stringify(winners));
         }
 
         function setupEvents() {
             document.querySelectorAll('input[name="batch"]').forEach(radio => {
-                radio.addEventListener('change', e => currentDrawCount = parseInt(e.target.value));
+                radio.addEventListener('change', e => {
+                    currentDrawCount = parseInt(e.target.value);
+                });
             });
         }
 
         function syncUI() {
             const t3 = winners.tier3.length, t2 = winners.tier2.length, t1 = winners.tier1.length;
-            
             if (t3 < CONFIG.tier3.max) currentTier = "tier3";
             else if (t2 < CONFIG.tier2.max) currentTier = "tier2";
             else if (t1 < CONFIG.tier1.max) currentTier = "tier1";
@@ -396,9 +341,9 @@
 
             if (currentTier === "ended") {
                 fill.style.width = "100%";
-                ratio.innerText = "完成";
+                ratio.innerText = "DONE";
                 title.innerText = "抽奖圆满结束";
-                tag.innerText = "🎉 祝贺大家！";
+                tag.innerText = "🎉 恭喜所有锦鲤！";
                 document.getElementById("btn-draw").disabled = true;
                 return;
             }
@@ -407,7 +352,7 @@
             const total = CONFIG[currentTier].max;
             fill.style.width = (current / total * 100) + "%";
             ratio.innerText = `${current} / ${total}`;
-            title.innerText = `正在抽取：${CONFIG[currentTier].name}`;
+            title.innerText = `正在抽取：${CONFIG[currentTier].full}`;
             tag.innerText = `🔥 正在进行：${CONFIG[currentTier].name}`;
         }
 
@@ -416,14 +361,12 @@
             const left = CONFIG[currentTier].max - winners[currentTier].length;
             
             const b10 = document.getElementById("b10"), b5 = document.getElementById("b5"), b2 = document.getElementById("b2");
-            
             b10.disabled = (left < 10);
             b5.disabled = (left < 5);
             b2.disabled = (left < 2);
 
             if (currentTier === "tier1") {
-                b2.checked = true;
-                currentDrawCount = 2;
+                b2.checked = true; currentDrawCount = 2;
             } else if (currentDrawCount > left) {
                 if (left >= 5) { b5.checked = true; currentDrawCount = 5; }
                 else { b2.checked = true; currentDrawCount = 2; }
@@ -436,16 +379,14 @@
         }
 
         function startRolling() {
-            const left = CONFIG[currentTier].max - winners[currentTier].length;
-            if (currentDrawCount > left) return alert("名额不足！");
-            
             isRolling = true;
-            document.getElementById("btn-draw").innerText = "停止抽奖";
-            document.getElementById("btn-draw").style.background = "linear-gradient(135deg, #f44336, #d32f2f)";
+            const btn = document.getElementById("btn-draw");
+            btn.innerText = "停止抽奖 (STOP)";
+            btn.style.background = "linear-gradient(135deg, #f44336, #d32f2f)";
             
             rollInterval = setInterval(() => {
                 const temp = [];
-                for(let i=0; i<Math.min(currentDrawCount, 3); i++) {
+                for(let i=0; i<3; i++) {
                     temp.push(pool[Math.floor(Math.random()*pool.length)].n);
                 }
                 document.getElementById("display-box").innerText = temp.join(" | ");
@@ -455,12 +396,12 @@
         function stopRolling() {
             clearInterval(rollInterval);
             isRolling = false;
-            document.getElementById("btn-draw").innerText = "开始抽奖";
-            document.getElementById("btn-draw").style.background = "";
+            const btn = document.getElementById("btn-draw");
+            btn.innerText = "开始抽奖";
+            btn.style.background = "";
 
             const roundWinners = [];
             for (let i = 0; i < currentDrawCount; i++) {
-                // 部门均衡逻辑
                 const depts = {};
                 pool.forEach(p => { if(!depts[p.d]) depts[p.d] = []; depts[p.d].push(p); });
                 const deptKeys = Object.keys(depts);
@@ -473,22 +414,21 @@
                 winners[currentTier].push(winner.n);
             }
 
-            displayWinners(roundWinners);
+            renderCurrentWinners(roundWinners);
             saveState();
             syncUI();
             triggerConfetti();
         }
 
-        function displayWinners(names) {
+        function renderCurrentWinners(names) {
             const box = document.getElementById("display-box");
             box.innerHTML = "";
-            let fontSize = names.length > 5 ? "28px" : names.length > 2 ? "42px" : "72px";
-            
+            let fSize = names.length > 5 ? "32px" : names.length > 2 ? "48px" : "84px";
             names.forEach(name => {
                 const el = document.createElement("div");
                 el.className = "winner-name-node";
                 el.style.color = "var(--accent-gold)";
-                el.style.fontSize = fontSize;
+                el.style.fontSize = fSize;
                 el.innerText = name;
                 box.appendChild(el);
             });
@@ -500,7 +440,7 @@
             ["tier1", "tier2", "tier3"].reverse().forEach(t => {
                 const item = document.createElement("div");
                 item.className = `prize-item ${currentTier === t ? 'active' : ''}`;
-                item.innerHTML = `<strong>${CONFIG[t].name}</strong>: 剩余 ${CONFIG[t].max - winners[t].length} / ${CONFIG[t].max}`;
+                item.innerHTML = `<h4>${CONFIG[t].full}</h4><p>${CONFIG[t].desc}</p><div style="font-size:11px; margin-top:5px; color:var(--primary-color)">剩余名额: ${CONFIG[t].max - winners[t].length}</div>`;
                 list.appendChild(item);
             });
         }
@@ -510,31 +450,35 @@
             list.innerHTML = "";
             ["tier1", "tier2", "tier3"].forEach(t => {
                 if (winners[t].length === 0) return;
-                const group = document.createElement("div");
-                group.innerHTML = `<div style="color:var(--primary-color); font-weight:bold; margin-top:10px;">${CONFIG[t].name}</div>`;
+                const title = document.createElement("div");
+                title.style.cssText = "color:var(--primary-color); font-weight:bold; font-size:12px; margin:10px 0 5px 0";
+                title.innerText = CONFIG[t].name;
+                list.appendChild(title);
                 winners[t].forEach(name => {
                     const rec = document.createElement("div");
                     rec.className = "record-item-card";
                     rec.innerText = name;
-                    group.appendChild(rec);
+                    list.appendChild(rec);
                 });
-                list.appendChild(group);
             });
         }
 
         function resetSystem() {
-            if (confirm("确定重置所有数据吗？")) {
+            if (confirm("确定要清空所有中奖记录并重置吗？")) {
                 localStorage.clear();
                 location.reload();
             }
         }
 
-        // --- 烟花 ---
+        function initConfetti() {
+            const canvas = document.getElementById("confetti-canvas");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
         function triggerConfetti() {
             const canvas = document.getElementById("confetti-canvas");
             const ctx = canvas.getContext("2d");
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
             let particles = [];
             for (let i=0; i<150; i++) {
                 particles.push({
