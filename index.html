@@ -421,22 +421,32 @@
         }
 
         function startRolling() {
+            // 🌟 核心修复：点击开始时，立刻解除结果锁定态，让系统自动跳转到下一个有剩余名额的奖项
+            showingResultFor = null;
+            syncUI(); 
+
             const left = isBonusMode ? pool.length : (CONFIG[currentTier].max - winners[currentTier].length);
-            if (currentDrawCount > left) return alert("待抽名额不足！");
+            if (currentDrawCount > left && left > 0) {
+                return alert(`当前奖项仅剩 ${left} 个名额，请调整连抽人数！`);
+            } else if (left <= 0 && !isBonusMode) {
+                return alert("所有预设奖项已全部抽完！");
+            }
             
             isRolling = true;
-            showingResultFor = null; // 开始新的一轮时，清除上一轮的结果态
-            
             const btn = document.getElementById("btn-draw");
             btn.innerText = "停止抽奖 (STOP)";
             btn.style.background = "linear-gradient(135deg, #f44336, #d32f2f)";
+            document.getElementById("prize-tag-display").innerText = isBonusMode ? "✨ 正在补抽..." : `🔥 正在抽取：${CONFIG[currentTier].name}`;
             
             rollInterval = setInterval(() => {
                 const temp = [];
-                for(let i=0; i<3; i++) temp.push(pool[Math.floor(Math.random()*pool.length)].n);
+                const displayCount = Math.min(pool.length, 3);
+                for(let i=0; i<displayCount; i++) {
+                    const randIdx = Math.floor(Math.random()*pool.length);
+                    temp.push(pool[randIdx].n);
+                }
                 document.getElementById("display-box").innerText = temp.join(" | ");
             }, 60);
-            syncUI();
         }
 
         function stopRolling() {
