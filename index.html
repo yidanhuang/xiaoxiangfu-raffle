@@ -327,12 +327,13 @@
             });
         }
 
-        // 修改后的同步逻辑：增加 initial 参数防止初始化时显示错误
+        // 修改后的同步逻辑
         function syncUI(initial = false) {
             const t3 = winners.tier3.length, t2 = winners.tier2.length, t1 = winners.tier1.length;
             
-            // 只有在没滚动且没显示结果时，才更新“下一个”该抽谁
-            if (!isRolling && !showingResultFor && !isBonusMode) {
+            if (isBonusMode) {
+                currentTier = "bonus"; // 补抽模式下锁定状态
+            } else if (!isRolling && !showingResultFor) {
                 if (t3 < CONFIG.tier3.max) currentTier = "tier3";
                 else if (t2 < CONFIG.tier2.max) currentTier = "tier2";
                 else if (t1 < CONFIG.tier1.max) currentTier = "tier1";
@@ -516,6 +517,7 @@
             if (!isBonusMode) {
                 if (confirm("进入补抽模式？\n此模式下将固定为【每次抽取 1 人】，适用于处理中奖者未到场的情况。")) {
                     isBonusMode = true; 
+                    currentTier = "bonus"; // 显式切换奖项状态
                     btn.innerText = "退出补抽";
                     currentDrawCount = 1; // 补抽强制设为 1
                     radios.forEach(r => r.disabled = true); // 禁用人数选择
@@ -524,7 +526,6 @@
                 isBonusMode = false; 
                 btn.innerText = "开启补抽";
                 radios.forEach(r => r.disabled = false); // 恢复人数选择
-                // 默认切回 2 人连抽
                 document.getElementById("b2").checked = true;
                 currentDrawCount = 2;
             }
