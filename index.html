@@ -118,10 +118,9 @@
         .radio-label {
             cursor: pointer; padding: 10px 20px; border-radius: 8px; font-size: 14px;
             background-color: rgba(255, 255, 255, 0.05); color: var(--text-muted);
-            transition: all 0.2s; border: 1px solid transparent;
         }
         .radio-input:checked + .radio-label {
-            background-color: var(--primary-color); color: #fff; border-color: rgba(255,255,255,0.2);
+            background-color: var(--primary-color); color: #fff;
         }
         .radio-input:disabled + .radio-label { opacity: 0.1; cursor: not-allowed; }
 
@@ -194,7 +193,7 @@
 
             <div class="card">
                 <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 5px;">
-                    <span id="control-panel-title">加载中...</span>
+                    <span id="control-panel-title">准备就绪</span>
                     <span id="drawn-ratio" style="color: var(--text-muted); font-size: 14px;">0 / 0</span>
                 </div>
                 <div class="progress-bar-container">
@@ -246,7 +245,7 @@
                 <div style="flex: 1; display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px; margin-top: 10px;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <h3 style="font-size: 15px;">📜 中奖历史</h3>
-                        <button id="bonus-btn" class="btn-danger" style="font-size: 10px; padding: 2px 6px;" onclick="toggleBonusMode()">开启补抽模式</button>
+                        <button id="bonus-btn" class="btn-danger" style="font-size: 10px; padding: 2px 6px;" onclick="toggleBonusMode()">开启补抽</button>
                     </div>
                     <div class="records-list" id="records-list"></div>
                 </div>
@@ -271,15 +270,15 @@
             {n: "孔沛东", d: "多媒体"}, {n: "舒梓锋", d: "系统测试"}, {n: "蔡旭梅", d: "系统测试"}, {n: "车帅", d: "系统测试"},
             {n: "苏宏", d: "系统测试"}, {n: "张家铭", d: "系统测试"}, {n: "王愈", d: "多媒体"}, {n: "左梦君", d: "多媒体"},
             {n: "吴文喆", d: "多媒体"}, {n: "韩生虎", d: "通信系统"}, {n: "郎嘉勋", d: "通信系统"}, {n: "霍厚路", d: "通信系统"},
-            {n: "秦艳", d: "项目管理"}, {n: "姚骏", d: "系统测试"}, {n: "蔡佳宇", d: "系统测试"}, {n: "钱家黎", d: "系统测试"},
-            {n: "董荷香", d: "系统测试"}, {n: "王国军", d: "系统测试"}, {n: "Fly Yang 杨飞", d: "OS框架"}, {n: "孟旭东", d: "通信系统"},
-            {n: "薛招", d: "通信系统"}, {n: "孟超", d: "多媒体"}, {n: "张鹏飞", d: "多媒体"}, {n: "办公", d: "项目管理"},
-            {n: "黄秀伟", d: "项目管理"}, {n: "黄乙丹", d: "项目管理"}, {n: "牛泽洲", d: "系统测试"}, {n: "张莎莎", d: "系统测试"},
-            {n: "晋峰", d: "系统测试"}, {n: "叶利超", d: "系统测试"}, {n: "赵泽中", d: "系统测试"}, {n: "李鹏飞", d: "多媒体"},
-            {n: "苏雨", d: "多媒体"}, {n: "马静", d: "多媒体"}, {n: "刘雪琦", d: "多媒体"}, {n: "张潇潇", d: "OS框架"},
-            {n: "邵现云", d: "通信系统"}, {n: "王文雨", d: "项目管理"}, {n: "宫丽霏", d: "项目管理"}, {n: "彭乔楚", d: "项目管理"},
-            {n: "田聪", d: "项目管理"}, {n: "刘雪琦", d: "多媒体"}, {n: "孔丽玮", d: "多媒体"}, {n: "杨绍娜", d: "多媒体"},
-            {n: "韩英楠", d: "项目管理"}, {n: "张文立", d: "项目管理"}, {n: "乌琼", d: "项目管理"}
+            {n: "秦艳", d: "项目管理"}, {n: "姚骏", d: "系统测试"}, {n: "蔡佳宇", d: "系统测试"}, {n: "董荷香", d: "系统测试"},
+            {n: "王国军", d: "系统测试"}, {n: "Fly Yang 杨飞", d: "OS框架"}, {n: "薛招", d: "通信系统"}, {n: "孟超", d: "多媒体"},
+            {n: "张鹏飞", d: "多媒体"}, {n: "办公", d: "项目管理"}, {n: "黄秀伟", d: "项目管理"}, {n: "黄乙丹", d: "项目管理"},
+            {n: "牛泽洲", d: "系统测试"}, {n: "张莎莎", d: "系统测试"}, {n: "晋峰", d: "系统测试"}, {n: "叶利超", d: "系统测试"},
+            {n: "赵泽中", d: "系统测试"}, {n: "李鹏飞", d: "多媒体"}, {n: "苏雨", d: "多媒体"}, {n: "马静", d: "多媒体"},
+            {n: "刘雪琦", d: "多媒体"}, {n: "张潇潇", d: "OS框架"}, {n: "邵现云", d: "通信系统"}, {n: "王文雨", d: "项目管理"},
+            {n: "宫丽霏", d: "项目管理"}, {n: "彭乔楚", d: "项目管理"}, {n: "田聪", d: "项目管理"}, {n: "刘雪琦", d: "多媒体"},
+            {n: "孔丽玮", d: "多媒体"}, {n: "杨绍娜", d: "多媒体"}, {n: "韩英楠", d: "项目管理"}, {n: "张文立", d: "项目管理"},
+            {n: "乌琼", d: "项目管理"}
         ];
 
         const CONFIG = {
@@ -295,16 +294,16 @@
         let isBonusMode = false;
         let currentDrawCount = 2;
         let rollInterval = null;
+        let showingResultFor = null; // 关键：记录当前屏幕上显示的是哪个奖的结果
 
         window.onload = () => {
             initData();
             setupEvents();
-            syncUI();
-            initConfetti();
+            syncUI(true);
         };
 
         function initData() {
-            const p = localStorage.getItem("rf_p_v8"), w = localStorage.getItem("rf_w_v8");
+            const p = localStorage.getItem("rf_p_v9"), w = localStorage.getItem("rf_w_v9");
             if (p && w) {
                 pool = JSON.parse(p); winners = JSON.parse(w);
                 if (pool.length + winners.tier1.length + winners.tier2.length + winners.tier3.length + winners.bonus.length !== PEOPLE.length) resetData();
@@ -318,8 +317,8 @@
         }
 
         function saveState() {
-            localStorage.setItem("rf_p_v8", JSON.stringify(pool));
-            localStorage.setItem("rf_w_v8", JSON.stringify(winners));
+            localStorage.setItem("rf_p_v9", JSON.stringify(pool));
+            localStorage.setItem("rf_w_v9", JSON.stringify(winners));
         }
 
         function setupEvents() {
@@ -328,19 +327,21 @@
             });
         }
 
-        // 核心同步函数：负责界面静态更新
-        function syncUI() {
-            // 只有在非抽奖滚动时，才根据进度自动跳转当前奖项
-            if (!isRolling && !isBonusMode) {
-                if (winners.tier3.length < CONFIG.tier3.max) currentTier = "tier3";
-                else if (winners.tier2.length < CONFIG.tier2.max) currentTier = "tier2";
-                else if (winners.tier1.length < CONFIG.tier1.max) currentTier = "tier1";
+        // 修改后的同步逻辑：增加 initial 参数防止初始化时显示错误
+        function syncUI(initial = false) {
+            const t3 = winners.tier3.length, t2 = winners.tier2.length, t1 = winners.tier1.length;
+            
+            // 只有在没滚动且没显示结果时，才更新“下一个”该抽谁
+            if (!isRolling && !showingResultFor && !isBonusMode) {
+                if (t3 < CONFIG.tier3.max) currentTier = "tier3";
+                else if (t2 < CONFIG.tier2.max) currentTier = "tier2";
+                else if (t1 < CONFIG.tier1.max) currentTier = "tier1";
                 else currentTier = "ended";
             }
 
             document.getElementById("count-total").innerText = PEOPLE.length;
             document.getElementById("count-remaining").innerText = pool.length;
-            document.getElementById("count-winners").innerText = winners.tier1.length + winners.tier2.length + winners.tier3.length + winners.bonus.length;
+            document.getElementById("count-winners").innerText = t1+t2+t3 + winners.bonus.length;
             
             renderStatusList();
             renderHistory();
@@ -354,26 +355,38 @@
             const title = document.getElementById("control-panel-title");
             const tag = document.getElementById("prize-tag-display");
 
+            // 补抽模式
             if (isBonusMode) {
                 fill.style.width = "100%"; ratio.innerText = winners.bonus.length;
-                title.innerText = "当前模式：现场补抽/追加模式";
-                if (!isRolling) tag.innerText = "✨ 补抽就绪";
+                title.innerText = "当前模式：现场补抽模式";
+                if (!isRolling && !showingResultFor) tag.innerText = "✨ 准备补抽";
                 return;
             }
 
-            if (currentTier === "ended") {
+            // 抽奖圆满结束
+            if (currentTier === "ended" && !showingResultFor) {
                 fill.style.width = "100%"; ratio.innerText = "DONE";
-                title.innerText = "抽奖圆满结束"; 
-                if (!isRolling) tag.innerText = "🎉 祝贺大家！";
+                title.innerText = "抽奖圆满结束";
+                tag.innerText = "🎉 祝贺全体获奖者！";
                 document.getElementById("btn-draw").disabled = true;
                 return;
             }
 
-            const cur = winners[currentTier].length, total = CONFIG[currentTier].max;
+            // 正常奖项显示
+            const displayTier = showingResultFor || currentTier;
+            const cur = winners[displayTier].length, total = CONFIG[displayTier].max;
             fill.style.width = (cur / total * 100) + "%";
             ratio.innerText = `${cur} / ${total}`;
-            title.innerText = `当前目标：${CONFIG[currentTier].full}`;
-            if (!isRolling) tag.innerText = `🔥 正在进行：${CONFIG[currentTier].name}`;
+            
+            if (isRolling) {
+                title.innerText = `正在抽取：${CONFIG[displayTier].full}`;
+            } else if (showingResultFor) {
+                title.innerText = `抽选完成：${CONFIG[displayTier].full}`;
+                tag.innerText = `🎊 恭喜获得：${CONFIG[displayTier].name} 🎊`;
+            } else {
+                title.innerText = `准备抽取：${CONFIG[displayTier].full}`;
+                tag.innerText = `🔥 当前奖项：${CONFIG[displayTier].name}`;
+            }
         }
 
         function renderStatusList() {
@@ -381,7 +394,8 @@
             list.innerHTML = "";
             ["tier1", "tier2", "tier3"].reverse().forEach(t => {
                 const item = document.createElement("div");
-                item.className = `prize-card ${currentTier === t ? 'active' : ''}`;
+                const isActive = (showingResultFor === t || (!showingResultFor && currentTier === t));
+                item.className = `prize-card ${isActive ? 'active' : ''}`;
                 item.innerHTML = `<div class="info"><h4>${CONFIG[t].full}</h4><span class="count">${winners[t].length} / ${CONFIG[t].max}</span></div><div class="desc">${CONFIG[t].desc}</div>`;
                 list.appendChild(item);
             });
@@ -391,7 +405,6 @@
             if (currentTier === "ended") return;
             const left = isBonusMode ? pool.length : (CONFIG[currentTier].max - winners[currentTier].length);
             const b10 = document.getElementById("b10"), b5 = document.getElementById("b5"), b2 = document.getElementById("b2");
-            
             b10.disabled = (left < 10); b5.disabled = (left < 5); b2.disabled = (left < 2);
             
             if (currentTier === "tier1" && !isBonusMode) {
@@ -409,43 +422,41 @@
 
         function startRolling() {
             const left = isBonusMode ? pool.length : (CONFIG[currentTier].max - winners[currentTier].length);
-            if (currentDrawCount > left) return alert("待抽名额不足，请调整连抽人数！");
+            if (currentDrawCount > left) return alert("待抽名额不足！");
             
             isRolling = true;
-            document.getElementById("btn-draw").innerText = "停止抽奖 (STOP)";
-            document.getElementById("btn-draw").style.background = "linear-gradient(135deg, #f44336, #d32f2f)";
-            document.getElementById("prize-tag-display").innerText = isBonusMode ? "✨ 正在补抽..." : `🔥 正在抽取：${CONFIG[currentTier].name}`;
+            showingResultFor = null; // 开始新的一轮时，清除上一轮的结果态
+            
+            const btn = document.getElementById("btn-draw");
+            btn.innerText = "停止抽奖 (STOP)";
+            btn.style.background = "linear-gradient(135deg, #f44336, #d32f2f)";
             
             rollInterval = setInterval(() => {
                 const temp = [];
-                for(let i=0; i<Math.min(currentDrawCount, 3); i++) temp.push(pool[Math.floor(Math.random()*pool.length)].n);
+                for(let i=0; i<3; i++) temp.push(pool[Math.floor(Math.random()*pool.length)].n);
                 document.getElementById("display-box").innerText = temp.join(" | ");
             }, 60);
+            syncUI();
         }
 
         function stopRolling() {
             clearInterval(rollInterval);
             isRolling = false;
-            document.getElementById("btn-draw").innerText = "开始抽奖";
-            document.getElementById("btn-draw").style.background = "";
+            showingResultFor = currentTier; // 锁定当前奖项，用于展示结果
+            
+            const btn = document.getElementById("btn-draw");
+            btn.innerText = "开始抽奖"; btn.style.background = "";
 
             const roundWinners = [];
-            const thisTier = currentTier; // 关键：锁定本次抽奖所属的奖项名
-
             for (let i = 0; i < currentDrawCount; i++) {
                 const depts = {};
                 pool.forEach(p => { if(!depts[p.d]) depts[p.d] = []; depts[p.d].push(p); });
-                const deptKeys = Object.keys(depts);
-                const targetDept = deptKeys[Math.floor(Math.random() * deptKeys.length)];
+                const targetDept = Object.keys(depts)[Math.floor(Math.random() * Object.keys(depts).length)];
                 const winner = depts[targetDept][Math.floor(Math.random() * depts[targetDept].length)];
                 pool.splice(pool.indexOf(winner), 1);
                 roundWinners.push(winner.n);
-                winners[thisTier].push(winner.n);
+                winners[showingResultFor].push(winner.n);
             }
-
-            // 更新大屏幕文案：恭喜获得 XXX
-            const prizeName = isBonusMode ? "补抽/追加奖项" : CONFIG[thisTier].name;
-            document.getElementById("prize-tag-display").innerText = `🎊 恭喜获得：${prizeName} 🎊`;
 
             displayWinnersOnScreen(roundWinners);
             saveState();
@@ -470,10 +481,9 @@
         function renderHistory() {
             const list = document.getElementById("records-list");
             list.innerHTML = "";
-            const order = ["tier1", "tier2", "tier3", "bonus"];
-            order.forEach(t => {
+            ["tier1", "tier2", "tier3", "bonus"].forEach(t => {
                 if (!winners[t] || winners[t].length === 0) return;
-                const name = t === "bonus" ? "补抽/追加奖" : CONFIG[t].name;
+                const name = t === "bonus" ? "补抽奖" : CONFIG[t].name;
                 const div = document.createElement("div");
                 div.innerHTML = `<div class="record-group-title"><span>${name}</span><span>${winners[t].length}人</span></div>`;
                 const grid = document.createElement("div");
@@ -498,6 +508,7 @@
             } else {
                 isBonusMode = false; btn.innerText = "开启补抽";
             }
+            showingResultFor = null;
             syncUI();
         }
 
@@ -526,7 +537,7 @@
         }
 
         function resetSystem() {
-            if (confirm("⚠️ 注意：这将永久删除本次所有抽奖纪录！确认重置吗？")) {
+            if (confirm("⚠️ 注意：这将永久删除本次所有抽奖纪录并校准人数！确认吗？")) {
                 localStorage.clear(); location.reload();
             }
         }
@@ -536,7 +547,7 @@
             const ctx = canvas.getContext("2d");
             canvas.width = window.innerWidth; canvas.height = window.innerHeight;
             let particles = [];
-            for (let i=0; i<120; i++) {
+            for (let i=0; i<100; i++) {
                 particles.push({
                     x: canvas.width/2, y: canvas.height/2,
                     vx: (Math.random()-0.5)*20, vy: (Math.random()-1)*20,
@@ -547,7 +558,7 @@
             function tick() {
                 ctx.clearRect(0,0,canvas.width, canvas.height);
                 particles.forEach((p, i) => {
-                    p.x += p.vx; p.y += p.vy; p.vy += 0.5; p.alpha -= 0.015;
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.4; p.alpha -= 0.015;
                     ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
                     ctx.fillRect(p.x, p.y, p.size, p.size);
                     if (p.alpha <= 0) particles.splice(i, 1);
