@@ -73,7 +73,7 @@
         .screen-card {
             background: radial-gradient(circle at center, #1b1e32 0%, #0e101b 100%);
             border: 2px solid rgba(255, 103, 0, 0.3);
-            min-height: 400px;
+            min-height: 420px;
             display: flex; flex-direction: column;
             align-items: center; justify-content: center; text-align: center;
         }
@@ -92,7 +92,6 @@
 
         .winner-name-node {
             animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
         }
 
         @keyframes popIn {
@@ -117,10 +116,9 @@
         .radio-label {
             cursor: pointer; padding: 10px 20px; border-radius: 8px; font-size: 14px;
             background-color: rgba(255, 255, 255, 0.05); color: var(--text-muted);
-            transition: all 0.2s; border: 1px solid transparent;
         }
         .radio-input:checked + .radio-label {
-            background-color: var(--primary-color); color: #fff; border-color: rgba(255,255,255,0.2);
+            background-color: var(--primary-color); color: #fff;
         }
         .radio-input:disabled + .radio-label { opacity: 0.1; cursor: not-allowed; }
 
@@ -130,46 +128,39 @@
             box-shadow: 0 6px 20px rgba(255, 103, 0, 0.3); border-radius: 12px;
         }
 
-        .status-panel { display: flex; gap: 15px; }
+        .status-panel { display: flex; gap: 10px; }
         .status-box {
             flex: 1; background-color: rgba(255, 255, 255, 0.02);
-            padding: 12px; border-radius: 12px; text-align: center;
+            padding: 10px; border-radius: 10px; text-align: center;
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
-        .status-box .value { font-size: 24px; font-weight: 700; color: var(--primary-color); }
-        .status-box .label { font-size: 11px; color: var(--text-muted); margin-top: 5px; }
+        .status-box .value { font-size: 22px; font-weight: 700; color: var(--primary-color); }
+        .status-box .label { font-size: 11px; color: var(--text-muted); }
 
-        .prize-item {
+        .prize-card {
             padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);
-            margin-bottom: 10px; transition: all 0.3s; background: rgba(255,255,255,0.01);
-            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 10px; background: rgba(255,255,255,0.02);
         }
-        .prize-item.active {
-            border-color: var(--primary-color); background-color: rgba(255, 103, 0, 0.08);
-        }
-        .prize-badge {
-            background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold;
-        }
-        .active .prize-badge { background: var(--primary-color); }
+        .prize-card.active { border-color: var(--primary-color); background: rgba(255, 103, 0, 0.05); }
+        .prize-card .info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+        .prize-card h4 { font-size: 14px; }
+        .prize-card .count { font-size: 11px; font-weight: bold; color: var(--primary-color); }
+        .prize-card .desc { font-size: 11px; color: var(--text-muted); }
 
-        .records-list {
-            max-height: 480px; overflow-y: auto; padding-right: 5px;
+        .records-list { flex: 1; overflow-y: auto; padding-right: 5px; margin-top: 10px; }
+        .record-group-title {
+            color: var(--primary-color); font-weight: bold; font-size: 13px;
+            margin: 15px 0 8px 0; display: flex; justify-content: space-between;
         }
-        .record-tier-title {
-            color: var(--primary-color); font-weight: bold; font-size: 14px;
-            margin: 15px 0 10px 0; display: flex; justify-content: space-between;
-        }
-        .record-names-grid {
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 20px;
-        }
-        .record-item-card {
-            background: rgba(255, 255, 255, 0.03); padding: 8px 12px; border-radius: 8px;
-            font-size: 12px; border: 1px solid rgba(255, 255, 255, 0.05);
+        .record-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+        .record-item {
+            background: rgba(255, 255, 255, 0.03); padding: 6px 10px; border-radius: 6px;
+            font-size: 11px; border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1000; }
         
-        .btn-danger { background: transparent; color: #ff4d4f; border: 1px solid #ff4d4f; padding: 6px; font-size: 11px; cursor: pointer; }
+        .btn-danger { background: transparent; color: #ff4d4f; border: 1px solid #ff4d4f; padding: 6px; font-size: 11px; cursor: pointer; border-radius: 4px; }
         .btn-tool { background: rgba(255, 103, 0, 0.1); color: var(--primary-color); border: 1px solid var(--primary-color); padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; }
     </style>
 </head>
@@ -183,7 +174,7 @@
                 <p style="font-size: 12px; color: var(--text-muted);">米家健康好物养生抽奖 • 81名打工人同乐</p>
             </div>
         </div>
-        <div style="display: flex; gap: 10px; align-items: center;">
+        <div style="display: flex; gap: 10px;">
             <button class="btn-tool" onclick="copyWinners()">📋 复制名单</button>
             <button class="btn-tool" onclick="exportWinners()">📥 导出 Excel</button>
         </div>
@@ -192,14 +183,14 @@
     <div class="container">
         <div class="main-board">
             <div class="card screen-card" id="screen">
-                <div class="current-prize-tag" id="prize-tag">准备开奖</div>
+                <div class="current-prize-tag" id="prize-tag-display">准备开奖</div>
                 <div class="scroll-name-display" id="display-box">等待开始</div>
             </div>
 
             <div class="card">
                 <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 5px;">
-                    <span id="control-panel-title">当前奖项：加载中...</span>
-                    <span id="drawn-ratio" style="color: var(--text-muted); font-size: 14px;">0 / 30</span>
+                    <span id="control-panel-title">加载中...</span>
+                    <span id="drawn-ratio" style="color: var(--text-muted); font-size: 14px;">0 / 0</span>
                 </div>
                 <div class="progress-bar-container">
                     <div class="progress-bar-fill" id="progress-fill"></div>
@@ -232,44 +223,27 @@
                     </div>
                     <div class="status-box">
                         <div class="value" id="count-remaining">81</div>
-                        <div class="label">待抽奖</div>
-                    </div>
-                    <div class="status-box">
-                        <div class="value" id="count-winners" style="color:var(--accent-green)">0</div>
-                        <div class="label">已中奖</div>
-                    </div>
-                </div>
-            </div>
-                    <div class="status-box">
-                        <div class="value" id="count-remaining">81</div>
                         <div class="label">待抽中</div>
                     </div>
                     <div class="status-box">
-                        <div class="value" id="count-remaining">88</div>
-                        <div class="label">待抽奖</div>
-                    </div>
-                    <div class="status-box">
-                        <div class="value" id="count-winners" style="color:var(--accent-green)">0</div>
+                        <div class="value" id="count-winners">0</div>
                         <div class="label">已中奖</div>
                     </div>
                 </div>
             </div>
 
-            <div class="card" style="flex: 1; display: flex; flex-direction: column; gap: 15px;">
-                <div>
-                    <h3 style="margin-bottom: 10px; font-size: 15px;">🎁 奖项进度</h3>
-                    <div id="prize-status-list"></div>
-                </div>
+            <div class="card" style="flex: 1; display: flex; flex-direction: column;">
+                <h3 style="font-size: 15px;">奖项进度</h3>
+                <div id="prize-status-list" style="margin-top: 10px;"></div>
                 
-                <div style="flex: 1; display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <div style="flex: 1; display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px; margin-top: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
                         <h3 style="font-size: 15px;">📜 中奖历史</h3>
-                        <button id="bonus-toggle-btn" class="btn-tool" style="font-size: 10px; padding: 2px 8px;" onclick="toggleBonusMode()">开启补抽模式</button>
+                        <button id="bonus-btn" class="btn-danger" style="font-size: 10px; padding: 2px 6px;" onclick="toggleBonusMode()">开启补抽</button>
                     </div>
                     <div class="records-list" id="records-list"></div>
                 </div>
-
-                <button class="btn-danger" onclick="resetSystem()">重置系统数据</button>
+                <button class="btn-danger" style="margin-top: 10px; width: 100%; opacity: 0.5;" onclick="resetSystem()">重置系统数据</button>
             </div>
         </div>
     </div>
@@ -277,7 +251,7 @@
     <canvas id="confetti-canvas"></canvas>
 
     <script>
-        const RAW_PEOPLE = [
+        const PEOPLE = [
             {n: "韩志策", d: "项目管理"}, {n: "张祚铖", d: "项目管理"}, {n: "何旭尧", d: "项目管理"}, {n: "刘晨宇", d: "可靠性"},
             {n: "孙馨愉", d: "可靠性"}, {n: "李佳睿", d: "可靠性"}, {n: "Qi3 Qi 祁琦", d: "辐射"}, {n: "陈炯陸", d: "辐射"},
             {n: "岳振兴", d: "辐射"}, {n: "王浩", d: "射频"}, {n: "张昭", d: "射频"}, {n: "李沛涵", d: "射频"},
@@ -301,153 +275,121 @@
             {n: "乌琼", d: "项目管理"}
         ];
 
-        const ALL_PEOPLE = RAW_PEOPLE.map(p => ({ n: p.n.trim(), d: p.d.trim() }));
-
         const CONFIG = {
             tier3: { name: "三等奖", max: 30, full: "三等奖 (舒压补水)", desc: "乐范坐垫 / 迷你保温杯" },
             tier2: { name: "二等奖", max: 10, full: "二等奖 (能量监测)", desc: "恒温水壶 / 体脂秤" },
             tier1: { name: "一等奖", max: 2,  full: "一等奖 (护航颈椎)", desc: "米家智能颈部按摩仪" }
         };
 
-        let currentTier = "tier3";
         let pool = [];
-        let winners = { tier3: [], tier2: [], tier1: [] };
+        let winners = { tier3: [], tier2: [], tier1: [], bonus: [] };
+        let currentTier = "tier3";
         let isRolling = false;
-        let rollInterval = null;
+        let isBonusMode = false;
         let currentDrawCount = 2;
-        let isBonusMode = false; // 追加抽奖模式标志
+        let rollInterval = null;
 
-        window.onload = function() {
+        window.onload = () => {
             initData();
             setupEvents();
             syncUI();
-            initConfetti();
         };
 
         function initData() {
-            const cachedPool = localStorage.getItem("raffle_p_v6");
-            const cachedWinners = localStorage.getItem("raffle_w_v6");
-            if (cachedPool && cachedWinners) {
-                pool = JSON.parse(cachedPool);
-                winners = JSON.parse(cachedWinners);
-                if (pool.length + winners.tier1.length + winners.tier2.length + winners.tier3.length !== ALL_PEOPLE.length) resetData();
+            const p = localStorage.getItem("rf_p_v7"), w = localStorage.getItem("rf_w_v7");
+            if (p && w) {
+                pool = JSON.parse(p); winners = JSON.parse(w);
+                if (pool.length + winners.tier1.length + winners.tier2.length + winners.tier3.length + winners.bonus.length !== PEOPLE.length) resetData();
             } else resetData();
         }
 
         function resetData() {
-            pool = [...ALL_PEOPLE];
-            winners = { tier3: [], tier2: [], tier1: [] };
+            pool = PEOPLE.map(x => ({...x}));
+            winners = { tier3: [], tier2: [], tier1: [], bonus: [] };
             saveState();
         }
 
         function saveState() {
-            localStorage.setItem("raffle_p_v6", JSON.stringify(pool));
-            localStorage.setItem("raffle_w_v6", JSON.stringify(winners));
+            localStorage.setItem("rf_p_v7", JSON.stringify(pool));
+            localStorage.setItem("rf_w_v7", JSON.stringify(winners));
         }
 
         function setupEvents() {
-            document.querySelectorAll('input[name="batch"]').forEach(radio => {
-                radio.addEventListener('change', e => currentDrawCount = parseInt(e.target.value));
+            document.querySelectorAll('input[name="batch"]').forEach(r => {
+                r.addEventListener('change', e => currentDrawCount = parseInt(e.target.value));
             });
         }
 
         function syncUI() {
-            const t3 = winners.tier3.length, t2 = winners.tier2.length, t1 = winners.tier1.length;
-            
-            // 如果不在补抽模式，才进行自动奖项切换
             if (!isBonusMode) {
-                if (t3 < CONFIG.tier3.max) currentTier = "tier3";
-                else if (t2 < CONFIG.tier2.max) currentTier = "tier2";
-                else if (t1 < CONFIG.tier1.max) currentTier = "tier1";
+                if (winners.tier3.length < CONFIG.tier3.max) currentTier = "tier3";
+                else if (winners.tier2.length < CONFIG.tier2.max) currentTier = "tier2";
+                else if (winners.tier1.length < CONFIG.tier1.max) currentTier = "tier1";
                 else currentTier = "ended";
+            } else {
+                currentTier = "bonus";
             }
 
+            document.getElementById("count-total").innerText = PEOPLE.length;
             document.getElementById("count-remaining").innerText = pool.length;
-            document.getElementById("count-winners").innerText = t1+t2+t3 + (winners.bonus ? winners.bonus.length : 0);
+            document.getElementById("count-winners").innerText = winners.tier1.length + winners.tier2.length + winners.tier3.length + winners.bonus.length;
             
-            updateProgressUI();
-            renderWinnersHistory();
+            renderStatusList();
+            renderHistory();
+            updateControlPanel();
             calibrateSelector();
         }
 
-        function toggleBonusMode() {
-            const btn = document.getElementById("bonus-toggle-btn");
-            if (!isBonusMode) {
-                if (confirm("是否开启“补抽模式”？\n开启后将解除奖项名额限制，改为单人补抽，适用于处理中奖者未到场的情况。")) {
-                    isBonusMode = true;
-                    currentTier = "bonus";
-                    if (!winners.bonus) winners.bonus = [];
-                    btn.innerText = "退出补抽模式";
-                    btn.style.backgroundColor = "rgba(0, 230, 118, 0.2)";
-                    btn.style.borderColor = "var(--accent-green)";
-                    btn.style.color = "var(--accent-green)";
-                    document.getElementById("btn-draw").disabled = false;
-                    currentDrawCount = 1; // 补抽强制单抽
-                    syncUI();
-                }
-            } else {
-                isBonusMode = false;
-                btn.innerText = "开启补抽模式";
-                btn.style.backgroundColor = "";
-                btn.style.borderColor = "";
-                btn.style.color = "";
-                syncUI();
-            }
-        }
-
-        function updateProgressUI() {
+        function updateControlPanel() {
             const fill = document.getElementById("progress-fill");
             const ratio = document.getElementById("drawn-ratio");
             const title = document.getElementById("control-panel-title");
-            const tag = document.getElementById("prize-tag");
-            const list = document.getElementById("prize-status-list");
-
-            list.innerHTML = "";
-            ["tier1", "tier2", "tier3"].reverse().forEach(t => {
-                const item = document.createElement("div");
-                item.className = `prize-item ${currentTier === t ? 'active' : ''}`;
-                item.innerHTML = `<div><h4>${CONFIG[t].full}</h4><p>${CONFIG[t].desc}</p></div><div class="prize-badge">${winners[t].length} / ${CONFIG[t].max}</div>`;
-                list.appendChild(item);
-            });
+            const tag = document.getElementById("prize-tag-display");
 
             if (isBonusMode) {
-                fill.style.width = "100%";
-                ratio.innerText = winners.bonus.length;
-                title.innerText = "当前模式：补抽/追加奖 (单抽)";
-                tag.innerText = "🎁 现场补抽进行中...";
+                fill.style.width = "100%"; ratio.innerText = winners.bonus.length;
+                title.innerText = "当前模式：现场补抽模式 (单抽)";
+                tag.innerText = "✨ 补抽进行中";
                 return;
             }
 
             if (currentTier === "ended") {
-                fill.style.width = "100%";
-                ratio.innerText = "完成";
-                title.innerText = "抽奖圆满结束";
-                tag.innerText = "🎉 恭喜所有获奖者！";
+                fill.style.width = "100%"; ratio.innerText = "DONE";
+                title.innerText = "抽奖圆满结束"; tag.innerText = "🎉 祝贺大家！";
                 document.getElementById("btn-draw").disabled = true;
                 return;
             }
 
-            const current = winners[currentTier].length;
-            const total = CONFIG[currentTier].max;
-            fill.style.width = (current / total * 100) + "%";
-            ratio.innerText = `${current} / ${total}`;
-            title.innerText = `正在抽取：${CONFIG[currentTier].full}`;
+            const cur = winners[currentTier].length, total = CONFIG[currentTier].max;
+            fill.style.width = (cur / total * 100) + "%";
+            ratio.innerText = `${cur} / ${total}`;
+            title.innerText = `当前奖项：${CONFIG[currentTier].full}`;
             tag.innerText = `🔥 正在抽取：${CONFIG[currentTier].name}`;
+        }
+
+        function renderStatusList() {
+            const list = document.getElementById("prize-status-list");
+            list.innerHTML = "";
+            ["tier1", "tier2", "tier3"].reverse().forEach(t => {
+                const item = document.createElement("div");
+                item.className = `prize-card ${currentTier === t ? 'active' : ''}`;
+                item.innerHTML = `<div class="info"><h4>${CONFIG[t].full}</h4><span class="count">${winners[t].length} / ${CONFIG[t].max}</span></div><div class="desc">${CONFIG[t].desc}</div>`;
+                list.appendChild(item);
+            });
         }
 
         function calibrateSelector() {
             if (currentTier === "ended") return;
-            if (isBonusMode) {
-                // 补抽模式下锁定单抽 1 人 (通过代码逻辑确保，UI上暂时不显示切换)
-                return;
-            }
-            const left = CONFIG[currentTier].max - winners[currentTier].length;
+            const left = isBonusMode ? pool.length : (CONFIG[currentTier].max - winners[currentTier].length);
             const b10 = document.getElementById("b10"), b5 = document.getElementById("b5"), b2 = document.getElementById("b2");
-            b10.disabled = (left < 10);
-            b5.disabled = (left < 5);
-            b2.disabled = (left < 2);
-            if (currentTier === "tier1") { b2.checked = true; currentDrawCount = 2; }
-            else if (currentDrawCount > left) {
+            
+            b10.disabled = (left < 10); b5.disabled = (left < 5); b2.disabled = (left < 2);
+            
+            if (isBonusMode) {
+                // 补抽模式强制切换到最小可用选项，一般建议补抽手动选，此处不强控
+            } else if (currentTier === "tier1") {
+                b2.checked = true; currentDrawCount = 2;
+            } else if (currentDrawCount > left) {
                 if (left >= 5) { b5.checked = true; currentDrawCount = 5; }
                 else { b2.checked = true; currentDrawCount = 2; }
             }
@@ -460,21 +402,15 @@
 
         function startRolling() {
             const left = isBonusMode ? pool.length : (CONFIG[currentTier].max - winners[currentTier].length);
-            if (currentDrawCount > left) return alert("待抽名额不足！");
+            if (currentDrawCount > left) return alert("名额不足！");
             
             isRolling = true;
-            const btn = document.getElementById("btn-draw");
-            btn.innerText = "停止抽奖 (STOP)";
-            btn.style.background = "linear-gradient(135deg, #f44336, #d32f2f)";
+            document.getElementById("btn-draw").innerText = "停止 (STOP)";
+            document.getElementById("btn-draw").style.background = "linear-gradient(135deg, #f44336, #d32f2f)";
             
             rollInterval = setInterval(() => {
                 const temp = [];
-                // 滚动的视觉展示逻辑
-                const rollSize = Math.min(pool.length, 3);
-                for(let i=0; i < rollSize; i++) {
-                    const rand = pool[Math.floor(Math.random()*pool.length)];
-                    if (rand) temp.push(rand.n);
-                }
+                for(let i=0; i<3; i++) temp.push(pool[Math.floor(Math.random()*pool.length)].n);
                 document.getElementById("display-box").innerText = temp.join(" | ");
             }, 60);
         }
@@ -484,7 +420,10 @@
             isRolling = false;
             document.getElementById("btn-draw").innerText = "开始抽奖";
             document.getElementById("btn-draw").style.background = "";
+
             const roundWinners = [];
+            const thisTier = currentTier; // 锁定当前奖项
+
             for (let i = 0; i < currentDrawCount; i++) {
                 const depts = {};
                 pool.forEach(p => { if(!depts[p.d]) depts[p.d] = []; depts[p.d].push(p); });
@@ -493,18 +432,19 @@
                 const winner = depts[targetDept][Math.floor(Math.random() * depts[targetDept].length)];
                 pool.splice(pool.indexOf(winner), 1);
                 roundWinners.push(winner.n);
-                winners[currentTier].push(winner.n);
+                winners[thisTier].push(winner.n);
             }
-            displayWinners(roundWinners);
+
+            displayWinnersOnScreen(roundWinners);
             saveState();
             syncUI();
             triggerConfetti();
         }
 
-        function displayWinners(names) {
+        function displayWinnersOnScreen(names) {
             const box = document.getElementById("display-box");
             box.innerHTML = "";
-            let fSize = names.length > 5 ? "32px" : names.length > 2 ? "48px" : "84px";
+            let fSize = names.length > 5 ? "28px" : names.length > 2 ? "42px" : "84px";
             names.forEach(name => {
                 const el = document.createElement("div");
                 el.className = "winner-name-node";
@@ -515,93 +455,87 @@
             });
         }
 
-        function renderWinnersHistory() {
+        function renderHistory() {
             const list = document.getElementById("records-list");
             list.innerHTML = "";
-            
-            const allTiers = ["tier1", "tier2", "tier3"];
-            if (isBonusMode || (winners.bonus && winners.bonus.length > 0)) {
-                allTiers.unshift("bonus"); // 把补抽放在最上面展示
-            }
-
-            allTiers.forEach(t => {
+            const order = ["tier1", "tier2", "tier3", "bonus"];
+            order.forEach(t => {
                 if (!winners[t] || winners[t].length === 0) return;
-                const tierName = t === "bonus" ? "补抽/追加奖" : CONFIG[t].name;
-                const section = document.createElement("div");
-                section.innerHTML = `<div class="record-tier-title"><span>${tierName}</span><span style="font-weight:normal; font-size:11px;">已中奖: ${winners[t].length}人</span></div>`;
+                const name = t === "bonus" ? "补抽/追加奖" : CONFIG[t].name;
+                const div = document.createElement("div");
+                div.innerHTML = `<div class="record-group-title"><span>${name}</span><span>${winners[t].length}人</span></div>`;
                 const grid = document.createElement("div");
-                grid.className = "record-names-grid";
-                winners[t].forEach(name => {
-                    const card = document.createElement("div");
-                    card.className = "record-item-card";
-                    card.innerHTML = `人员(<span>${name}</span>)`;
-                    grid.appendChild(card);
+                grid.className = "record-grid";
+                winners[t].forEach(n => {
+                    const item = document.createElement("div");
+                    item.className = "record-item";
+                    item.innerHTML = `人员(<span>${n}</span>)`;
+                    grid.appendChild(item);
                 });
-                section.appendChild(grid);
-                list.appendChild(section);
+                div.appendChild(grid);
+                list.appendChild(div);
             });
         }
 
+        function toggleBonusMode() {
+            const btn = document.getElementById("bonus-btn");
+            if (!isBonusMode) {
+                if (confirm("进入补抽模式？此模式下可无限抽奖，名额不限。")) {
+                    isBonusMode = true; btn.innerText = "退出补抽";
+                }
+            } else {
+                isBonusMode = false; btn.innerText = "开启补抽";
+            }
+            syncUI();
+        }
+
         function copyWinners() {
-            let text = "姓名\t奖项\t部门\r\n";
-            const allTiers = ["tier1", "tier2", "tier3", "bonus"];
-            allTiers.forEach(t => {
-                if(!winners[t]) return;
-                winners[t].forEach(name => {
-                    const p = ALL_PEOPLE.find(x => x.n === name);
-                    const tierName = t === "bonus" ? "补抽/追加奖" : CONFIG[t].name;
-                    text += `${name}\t${tierName}\t${p ? p.d : '未知'}\r\n`;
+            let txt = "姓名\t奖项\t部门\n";
+            ["tier1", "tier2", "tier3", "bonus"].forEach(t => {
+                winners[t].forEach(n => {
+                    const p = PEOPLE.find(x => x.n === n);
+                    txt += `${n}\t${t === 'bonus' ? '补抽' : CONFIG[t].name}\t${p?p.d:''}\n`;
                 });
             });
-            navigator.clipboard.writeText(text).then(() => alert("名单已成功复制！"));
+            navigator.clipboard.writeText(txt).then(() => alert("已复制！"));
         }
 
         function exportWinners() {
             let csv = "\uFEFF姓名,奖项,部门\n";
-            const allTiers = ["tier1", "tier2", "tier3", "bonus"];
-            allTiers.forEach(t => {
-                if(!winners[t]) return;
-                winners[t].forEach(name => {
-                    const p = ALL_PEOPLE.find(x => x.n === name);
-                    const tierName = t === "bonus" ? "补抽/追加奖" : CONFIG[t].name;
-                    csv += `${name},${tierName},${p ? p.d : '未知'}\n`;
+            ["tier1", "tier2", "tier3", "bonus"].forEach(t => {
+                winners[t].forEach(n => {
+                    const p = PEOPLE.find(x => x.n === n);
+                    csv += `${n},${t === 'bonus' ? '补抽' : CONFIG[t].name},${p?p.d:''}\n`;
                 });
             });
             const link = document.createElement("a");
             link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-            link.download = "潇湘府聚餐中奖名单.csv";
-            link.click();
+            link.download = "中奖名单.csv"; link.click();
         }
 
         function resetSystem() {
-            if (confirm("⚠️ 确定要清空所有记录重置系统吗？")) {
-                localStorage.clear();
-                location.reload();
+            if (confirm("危险操作！确定重置所有数据吗？")) {
+                localStorage.clear(); location.reload();
             }
-        }
-
-        function initConfetti() {
-            const canvas = document.getElementById("confetti-canvas");
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
         }
 
         function triggerConfetti() {
             const canvas = document.getElementById("confetti-canvas");
             const ctx = canvas.getContext("2d");
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
             let particles = [];
-            for (let i=0; i<150; i++) {
+            for (let i=0; i<100; i++) {
                 particles.push({
                     x: canvas.width/2, y: canvas.height/2,
-                    vx: (Math.random()-0.5)*20, vy: (Math.random()-1)*20,
-                    size: Math.random()*8+2, color: ["#ff6700", "#ffd700", "#fff"][Math.floor(Math.random()*3)],
+                    vx: (Math.random()-0.5)*15, vy: (Math.random()-1)*15,
+                    size: Math.random()*5+2, color: ["#ff6700", "#ffd700", "#fff"][Math.floor(Math.random()*3)],
                     alpha: 1
                 });
             }
             function tick() {
                 ctx.clearRect(0,0,canvas.width, canvas.height);
                 particles.forEach((p, i) => {
-                    p.x += p.vx; p.y += p.vy; p.vy += 0.5; p.alpha -= 0.015;
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.4; p.alpha -= 0.015;
                     ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
                     ctx.fillRect(p.x, p.y, p.size, p.size);
                     if (p.alpha <= 0) particles.splice(i, 1);
