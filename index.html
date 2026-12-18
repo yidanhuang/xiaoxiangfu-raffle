@@ -79,10 +79,11 @@
         }
 
         .current-prize-tag {
-            font-size: 16px; color: var(--primary-color);
-            background-color: rgba(255, 103, 0, 0.1);
-            padding: 6px 16px; border-radius: 30px; margin-bottom: 25px;
-            font-weight: 600; border: 1px solid rgba(255, 103, 0, 0.2);
+            font-size: 18px; color: var(--primary-color);
+            background-color: rgba(255, 103, 0, 0.15);
+            padding: 8px 24px; border-radius: 30px; margin-bottom: 30px;
+            font-weight: 700; border: 1px solid rgba(255, 103, 0, 0.3);
+            letter-spacing: 2px;
         }
 
         .scroll-name-display {
@@ -92,10 +93,11 @@
 
         .winner-name-node {
             animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
         }
 
         @keyframes popIn {
-            0% { transform: scale(0.5); opacity: 0; }
+            0% { transform: scale(0.3); opacity: 0; }
             100% { transform: scale(1); opacity: 1; }
         }
 
@@ -116,9 +118,10 @@
         .radio-label {
             cursor: pointer; padding: 10px 20px; border-radius: 8px; font-size: 14px;
             background-color: rgba(255, 255, 255, 0.05); color: var(--text-muted);
+            transition: all 0.2s; border: 1px solid transparent;
         }
         .radio-input:checked + .radio-label {
-            background-color: var(--primary-color); color: #fff;
+            background-color: var(--primary-color); color: #fff; border-color: rgba(255,255,255,0.2);
         }
         .radio-input:disabled + .radio-label { opacity: 0.1; cursor: not-allowed; }
 
@@ -126,7 +129,9 @@
             background: linear-gradient(135deg, #ff8c42 0%, var(--primary-color) 100%);
             color: #fff; padding: 20px; width: 100%; font-size: 22px; font-weight: bold;
             box-shadow: 0 6px 20px rgba(255, 103, 0, 0.3); border-radius: 12px;
+            cursor: pointer; border: none;
         }
+        .btn-primary:active { transform: scale(0.98); }
 
         .status-panel { display: flex; gap: 10px; }
         .status-box {
@@ -134,7 +139,7 @@
             padding: 10px; border-radius: 10px; text-align: center;
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
-        .status-box .value { font-size: 22px; font-weight: 700; color: var(--primary-color); }
+        .status-box .value { font-size: 24px; font-weight: 700; color: var(--primary-color); }
         .status-box .label { font-size: 11px; color: var(--text-muted); }
 
         .prize-card {
@@ -232,14 +237,16 @@
                 </div>
             </div>
 
-            <div class="card" style="flex: 1; display: flex; flex-direction: column;">
-                <h3 style="font-size: 15px;">奖项进度</h3>
-                <div id="prize-status-list" style="margin-top: 10px;"></div>
+            <div class="card" style="flex: 1; display: flex; flex-direction: column; gap: 15px;">
+                <div>
+                    <h3 style="font-size: 15px;">奖项进度</h3>
+                    <div id="prize-status-list" style="margin-top: 10px;"></div>
+                </div>
                 
                 <div style="flex: 1; display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px; margin-top: 10px;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <h3 style="font-size: 15px;">📜 中奖历史</h3>
-                        <button id="bonus-btn" class="btn-danger" style="font-size: 10px; padding: 2px 6px;" onclick="toggleBonusMode()">开启补抽</button>
+                        <button id="bonus-btn" class="btn-danger" style="font-size: 10px; padding: 2px 6px;" onclick="toggleBonusMode()">开启补抽模式</button>
                     </div>
                     <div class="records-list" id="records-list"></div>
                 </div>
@@ -264,15 +271,15 @@
             {n: "孔沛东", d: "多媒体"}, {n: "舒梓锋", d: "系统测试"}, {n: "蔡旭梅", d: "系统测试"}, {n: "车帅", d: "系统测试"},
             {n: "苏宏", d: "系统测试"}, {n: "张家铭", d: "系统测试"}, {n: "王愈", d: "多媒体"}, {n: "左梦君", d: "多媒体"},
             {n: "吴文喆", d: "多媒体"}, {n: "韩生虎", d: "通信系统"}, {n: "郎嘉勋", d: "通信系统"}, {n: "霍厚路", d: "通信系统"},
-            {n: "秦艳", d: "项目管理"}, {n: "姚骏", d: "系统测试"}, {n: "蔡佳宇", d: "系统测试"}, {n: "董荷香", d: "系统测试"},
-            {n: "王国军", d: "系统测试"}, {n: "Fly Yang 杨飞", d: "OS框架"}, {n: "薛招", d: "通信系统"}, {n: "孟超", d: "多媒体"},
-            {n: "张鹏飞", d: "多媒体"}, {n: "办公", d: "项目管理"}, {n: "黄秀伟", d: "项目管理"}, {n: "黄乙丹", d: "项目管理"},
-            {n: "牛泽洲", d: "系统测试"}, {n: "张莎莎", d: "系统测试"}, {n: "晋峰", d: "系统测试"}, {n: "叶利超", d: "系统测试"},
-            {n: "赵泽中", d: "系统测试"}, {n: "李鹏飞", d: "多媒体"}, {n: "苏雨", d: "多媒体"}, {n: "马静", d: "多媒体"},
-            {n: "刘雪琦", d: "多媒体"}, {n: "张潇潇", d: "OS框架"}, {n: "邵现云", d: "通信系统"}, {n: "王文雨", d: "项目管理"},
-            {n: "宫丽霏", d: "项目管理"}, {n: "彭乔楚", d: "项目管理"}, {n: "田聪", d: "项目管理"}, {n: "刘雪琦", d: "多媒体"},
-            {n: "孔丽玮", d: "多媒体"}, {n: "杨绍娜", d: "多媒体"}, {n: "韩英楠", d: "项目管理"}, {n: "张文立", d: "项目管理"},
-            {n: "乌琼", d: "项目管理"}
+            {n: "秦艳", d: "项目管理"}, {n: "姚骏", d: "系统测试"}, {n: "蔡佳宇", d: "系统测试"}, {n: "钱家黎", d: "系统测试"},
+            {n: "董荷香", d: "系统测试"}, {n: "王国军", d: "系统测试"}, {n: "Fly Yang 杨飞", d: "OS框架"}, {n: "孟旭东", d: "通信系统"},
+            {n: "薛招", d: "通信系统"}, {n: "孟超", d: "多媒体"}, {n: "张鹏飞", d: "多媒体"}, {n: "办公", d: "项目管理"},
+            {n: "黄秀伟", d: "项目管理"}, {n: "黄乙丹", d: "项目管理"}, {n: "牛泽洲", d: "系统测试"}, {n: "张莎莎", d: "系统测试"},
+            {n: "晋峰", d: "系统测试"}, {n: "叶利超", d: "系统测试"}, {n: "赵泽中", d: "系统测试"}, {n: "李鹏飞", d: "多媒体"},
+            {n: "苏雨", d: "多媒体"}, {n: "马静", d: "多媒体"}, {n: "刘雪琦", d: "多媒体"}, {n: "张潇潇", d: "OS框架"},
+            {n: "邵现云", d: "通信系统"}, {n: "王文雨", d: "项目管理"}, {n: "宫丽霏", d: "项目管理"}, {n: "彭乔楚", d: "项目管理"},
+            {n: "田聪", d: "项目管理"}, {n: "刘雪琦", d: "多媒体"}, {n: "孔丽玮", d: "多媒体"}, {n: "杨绍娜", d: "多媒体"},
+            {n: "韩英楠", d: "项目管理"}, {n: "张文立", d: "项目管理"}, {n: "乌琼", d: "项目管理"}
         ];
 
         const CONFIG = {
@@ -293,10 +300,11 @@
             initData();
             setupEvents();
             syncUI();
+            initConfetti();
         };
 
         function initData() {
-            const p = localStorage.getItem("rf_p_v7"), w = localStorage.getItem("rf_w_v7");
+            const p = localStorage.getItem("rf_p_v8"), w = localStorage.getItem("rf_w_v8");
             if (p && w) {
                 pool = JSON.parse(p); winners = JSON.parse(w);
                 if (pool.length + winners.tier1.length + winners.tier2.length + winners.tier3.length + winners.bonus.length !== PEOPLE.length) resetData();
@@ -310,8 +318,8 @@
         }
 
         function saveState() {
-            localStorage.setItem("rf_p_v7", JSON.stringify(pool));
-            localStorage.setItem("rf_w_v7", JSON.stringify(winners));
+            localStorage.setItem("rf_p_v8", JSON.stringify(pool));
+            localStorage.setItem("rf_w_v8", JSON.stringify(winners));
         }
 
         function setupEvents() {
@@ -320,14 +328,14 @@
             });
         }
 
+        // 核心同步函数：负责界面静态更新
         function syncUI() {
-            if (!isBonusMode) {
+            // 只有在非抽奖滚动时，才根据进度自动跳转当前奖项
+            if (!isRolling && !isBonusMode) {
                 if (winners.tier3.length < CONFIG.tier3.max) currentTier = "tier3";
                 else if (winners.tier2.length < CONFIG.tier2.max) currentTier = "tier2";
                 else if (winners.tier1.length < CONFIG.tier1.max) currentTier = "tier1";
                 else currentTier = "ended";
-            } else {
-                currentTier = "bonus";
             }
 
             document.getElementById("count-total").innerText = PEOPLE.length;
@@ -348,14 +356,15 @@
 
             if (isBonusMode) {
                 fill.style.width = "100%"; ratio.innerText = winners.bonus.length;
-                title.innerText = "当前模式：现场补抽模式 (单抽)";
-                tag.innerText = "✨ 补抽进行中";
+                title.innerText = "当前模式：现场补抽/追加模式";
+                if (!isRolling) tag.innerText = "✨ 补抽就绪";
                 return;
             }
 
             if (currentTier === "ended") {
                 fill.style.width = "100%"; ratio.innerText = "DONE";
-                title.innerText = "抽奖圆满结束"; tag.innerText = "🎉 祝贺大家！";
+                title.innerText = "抽奖圆满结束"; 
+                if (!isRolling) tag.innerText = "🎉 祝贺大家！";
                 document.getElementById("btn-draw").disabled = true;
                 return;
             }
@@ -363,8 +372,8 @@
             const cur = winners[currentTier].length, total = CONFIG[currentTier].max;
             fill.style.width = (cur / total * 100) + "%";
             ratio.innerText = `${cur} / ${total}`;
-            title.innerText = `当前奖项：${CONFIG[currentTier].full}`;
-            tag.innerText = `🔥 正在抽取：${CONFIG[currentTier].name}`;
+            title.innerText = `当前目标：${CONFIG[currentTier].full}`;
+            if (!isRolling) tag.innerText = `🔥 正在进行：${CONFIG[currentTier].name}`;
         }
 
         function renderStatusList() {
@@ -385,13 +394,11 @@
             
             b10.disabled = (left < 10); b5.disabled = (left < 5); b2.disabled = (left < 2);
             
-            if (isBonusMode) {
-                // 补抽模式强制切换到最小可用选项，一般建议补抽手动选，此处不强控
-            } else if (currentTier === "tier1") {
+            if (currentTier === "tier1" && !isBonusMode) {
                 b2.checked = true; currentDrawCount = 2;
-            } else if (currentDrawCount > left) {
+            } else if (currentDrawCount > left && left > 0) {
                 if (left >= 5) { b5.checked = true; currentDrawCount = 5; }
-                else { b2.checked = true; currentDrawCount = 2; }
+                else if (left >= 2) { b2.checked = true; currentDrawCount = 2; }
             }
         }
 
@@ -402,15 +409,16 @@
 
         function startRolling() {
             const left = isBonusMode ? pool.length : (CONFIG[currentTier].max - winners[currentTier].length);
-            if (currentDrawCount > left) return alert("名额不足！");
+            if (currentDrawCount > left) return alert("待抽名额不足，请调整连抽人数！");
             
             isRolling = true;
-            document.getElementById("btn-draw").innerText = "停止 (STOP)";
+            document.getElementById("btn-draw").innerText = "停止抽奖 (STOP)";
             document.getElementById("btn-draw").style.background = "linear-gradient(135deg, #f44336, #d32f2f)";
+            document.getElementById("prize-tag-display").innerText = isBonusMode ? "✨ 正在补抽..." : `🔥 正在抽取：${CONFIG[currentTier].name}`;
             
             rollInterval = setInterval(() => {
                 const temp = [];
-                for(let i=0; i<3; i++) temp.push(pool[Math.floor(Math.random()*pool.length)].n);
+                for(let i=0; i<Math.min(currentDrawCount, 3); i++) temp.push(pool[Math.floor(Math.random()*pool.length)].n);
                 document.getElementById("display-box").innerText = temp.join(" | ");
             }, 60);
         }
@@ -422,7 +430,7 @@
             document.getElementById("btn-draw").style.background = "";
 
             const roundWinners = [];
-            const thisTier = currentTier; // 锁定当前奖项
+            const thisTier = currentTier; // 关键：锁定本次抽奖所属的奖项名
 
             for (let i = 0; i < currentDrawCount; i++) {
                 const depts = {};
@@ -435,6 +443,10 @@
                 winners[thisTier].push(winner.n);
             }
 
+            // 更新大屏幕文案：恭喜获得 XXX
+            const prizeName = isBonusMode ? "补抽/追加奖项" : CONFIG[thisTier].name;
+            document.getElementById("prize-tag-display").innerText = `🎊 恭喜获得：${prizeName} 🎊`;
+
             displayWinnersOnScreen(roundWinners);
             saveState();
             syncUI();
@@ -444,7 +456,7 @@
         function displayWinnersOnScreen(names) {
             const box = document.getElementById("display-box");
             box.innerHTML = "";
-            let fSize = names.length > 5 ? "28px" : names.length > 2 ? "42px" : "84px";
+            let fSize = names.length > 5 ? "32px" : names.length > 2 ? "48px" : "84px";
             names.forEach(name => {
                 const el = document.createElement("div");
                 el.className = "winner-name-node";
@@ -497,7 +509,7 @@
                     txt += `${n}\t${t === 'bonus' ? '补抽' : CONFIG[t].name}\t${p?p.d:''}\n`;
                 });
             });
-            navigator.clipboard.writeText(txt).then(() => alert("已复制！"));
+            navigator.clipboard.writeText(txt).then(() => alert("名单已成功复制！"));
         }
 
         function exportWinners() {
@@ -514,7 +526,7 @@
         }
 
         function resetSystem() {
-            if (confirm("危险操作！确定重置所有数据吗？")) {
+            if (confirm("⚠️ 注意：这将永久删除本次所有抽奖纪录！确认重置吗？")) {
                 localStorage.clear(); location.reload();
             }
         }
@@ -524,18 +536,18 @@
             const ctx = canvas.getContext("2d");
             canvas.width = window.innerWidth; canvas.height = window.innerHeight;
             let particles = [];
-            for (let i=0; i<100; i++) {
+            for (let i=0; i<120; i++) {
                 particles.push({
                     x: canvas.width/2, y: canvas.height/2,
-                    vx: (Math.random()-0.5)*15, vy: (Math.random()-1)*15,
-                    size: Math.random()*5+2, color: ["#ff6700", "#ffd700", "#fff"][Math.floor(Math.random()*3)],
+                    vx: (Math.random()-0.5)*20, vy: (Math.random()-1)*20,
+                    size: Math.random()*8+2, color: ["#ff6700", "#ffd700", "#fff"][Math.floor(Math.random()*3)],
                     alpha: 1
                 });
             }
             function tick() {
                 ctx.clearRect(0,0,canvas.width, canvas.height);
                 particles.forEach((p, i) => {
-                    p.x += p.vx; p.y += p.vy; p.vy += 0.4; p.alpha -= 0.015;
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.5; p.alpha -= 0.015;
                     ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
                     ctx.fillRect(p.x, p.y, p.size, p.size);
                     if (p.alpha <= 0) particles.splice(i, 1);
