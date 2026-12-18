@@ -402,16 +402,17 @@
         }
 
         function calibrateSelector() {
-            if (currentTier === "ended") return;
-            const left = isBonusMode ? pool.length : (CONFIG[currentTier].max - winners[currentTier].length);
+            if (currentTier === "ended" || isBonusMode) return;
+            const left = CONFIG[currentTier].max - winners[currentTier].length;
             const b10 = document.getElementById("b10"), b5 = document.getElementById("b5"), b2 = document.getElementById("b2");
+            
             b10.disabled = (left < 10); b5.disabled = (left < 5); b2.disabled = (left < 2);
             
-            if (currentTier === "tier1" && !isBonusMode) {
+            if (currentTier === "tier1") {
                 b2.checked = true; currentDrawCount = 2;
             } else if (currentDrawCount > left && left > 0) {
                 if (left >= 5) { b5.checked = true; currentDrawCount = 5; }
-                else if (left >= 2) { b2.checked = true; currentDrawCount = 2; }
+                else { b2.checked = true; currentDrawCount = 2; }
             }
         }
 
@@ -511,12 +512,21 @@
 
         function toggleBonusMode() {
             const btn = document.getElementById("bonus-btn");
+            const radios = document.querySelectorAll('input[name="batch"]');
             if (!isBonusMode) {
-                if (confirm("进入补抽模式？此模式下可无限抽奖，名额不限。")) {
-                    isBonusMode = true; btn.innerText = "退出补抽";
+                if (confirm("进入补抽模式？\n此模式下将固定为【每次抽取 1 人】，适用于处理中奖者未到场的情况。")) {
+                    isBonusMode = true; 
+                    btn.innerText = "退出补抽";
+                    currentDrawCount = 1; // 补抽强制设为 1
+                    radios.forEach(r => r.disabled = true); // 禁用人数选择
                 }
             } else {
-                isBonusMode = false; btn.innerText = "开启补抽";
+                isBonusMode = false; 
+                btn.innerText = "开启补抽";
+                radios.forEach(r => r.disabled = false); // 恢复人数选择
+                // 默认切回 2 人连抽
+                document.getElementById("b2").checked = true;
+                currentDrawCount = 2;
             }
             showingResultFor = null;
             syncUI();
